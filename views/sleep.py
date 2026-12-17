@@ -28,7 +28,7 @@ history = st.session_state.get(history_key, [])
 st.markdown(
     '<section class="mm-wellness-hero">'
     f'{mascot_img("sleepy", "#8EC5F0", 100, "mm-wellness-mascot")}'
-'<div><div class="mm-wellness-kicker">Муудитай хамт · Зөөлөн хэмнэл</div>'
+'<div><div class="mm-wellness-kicker">Мүүди-тэй хамт · Зөөлөн хэмнэл</div>'
     '<h1>Нойр ба амралт</h1>'
     '<p>Энэ тэмдэглэл өөрийгөө дүгнэхэд бус, амралтаа анзаарахад тусална.</p>'
     '</div></section>',

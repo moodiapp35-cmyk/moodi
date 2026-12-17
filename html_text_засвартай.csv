@@ -1,16 +1,16 @@
-﻿id,файл,мөр,одоогийн_текст,төрөл,засвар,шалтгаан
-1,components\avatar_customizer\index.html,90,Мууди дээр хэрэгсэл байрлуулах талбар,attr:aria-label,Мууди дээр чимэглэл байрлуулах талбар,нэр томьёо: хэрэгсэл → чимэглэл
-2,components\avatar_customizer\index.html,91,Мууди,attr:alt,,
+id,файл,мөр,одоогийн_текст,төрөл,засвар,шалтгаан
+1,components\avatar_customizer\index.html,90,Мүүди дээр хэрэгсэл байрлуулах талбар,attr:aria-label,Мүүди дээр чимэглэл байрлуулах талбар,нэр томьёо: хэрэгсэл → чимэглэл
+2,components\avatar_customizer\index.html,91,Мүүди,attr:alt,,
 3,components\avatar_customizer\index.html,94,Сонгох боломжтой хэрэгслүүд,attr:aria-label,Сонгох боломжтой чимэглэлүүд,нэр томьёо
-4,components\avatar_customizer\index.html,95,Нэг хэрэгсэл сонгоорой. Сонголт Мууди дээр шууд харагдана.,text,Чимэглэл сонгоорой. Сонголт Мууди дээр шууд харагдана.,"нэр томьёо, найруулга"
+4,components\avatar_customizer\index.html,95,Нэг хэрэгсэл сонгоорой. Сонголт Мүүди дээр шууд харагдана.,text,Чимэглэл сонгоорой. Сонголт Мүүди дээр шууд харагдана.,"нэр томьёо, найруулга"
 5,components\avatar_customizer\index.html,97,${item.name} · Түгжээтэй,js,,
-6,components\breathing_guide\index.html,85,Муудитай хамт 4-4-4 амьсгалын дасгал,attr:aria-label,,
-7,components\breathing_guide\index.html,87,Амьсгалын хэмнэл дагаж буй Мууди,attr:aria-label,,
+6,components\breathing_guide\index.html,85,Мүүди-тэй хамт 4-4-4 амьсгалын дасгал,attr:aria-label,,
+7,components\breathing_guide\index.html,87,Амьсгалын хэмнэл дагаж буй Мүүди,attr:aria-label,,
 8,components\breathing_guide\index.html,91,Дасгалаа эхлүүлэхэд бэлэн үү?,text,,
 9,components\breathing_guide\index.html,93,4 давталт · 4–4–4 хэмнэл,text,,
 10,components\breathing_guide\index.html,95,Эхлэх,text,,
 11,components\breathing_guide\index.html,96,Зогсоох,text,,
-12,components\breathing_guide\index.html,100,Муудитай хамт,text,,
+12,components\breathing_guide\index.html,100,Мүүди-тэй хамт,text,,
 13,components\breathing_guide\index.html,101,Бэлэн болсон үедээ эхлээрэй. Амьсгалаа хүчлэх шаардлагагүй.,text,,
 14,components\breathing_guide\index.html,102,Дасгалын явц,attr:aria-label,,
 15,components\breathing_guide\index.html,105,Дасгал эхлээгүй байна,text,,
@@ -129,8 +129,8 @@
 128,templates\base.html,39,Аюулгүй байдлын бүртгэл,text,,
 129,templates\base.html,44,Гарах,text,,
 130,templates\breathing.html,1,Амьсгалын дасгал · MoodMate,text,,
-131,templates\breathing.html,4,Муудитай хамт амьсгалын дасгал,text,,
-132,templates\breathing.html,7,Амьсгалын хэмнэлийг дагаж буй Мууди,attr:aria-label,,
+131,templates\breathing.html,4,Мүүди-тэй хамт амьсгалын дасгал,text,,
+132,templates\breathing.html,7,Амьсгалын хэмнэлийг дагаж буй Мүүди,attr:aria-label,,
 133,templates\breathing.html,9,4 · 4 · 4 АМЬСГАЛЫН ХЭМНЭЛ,text,,
 134,templates\breathing.html,10,Дасгалаа эхлүүлэхэд бэлэн үү?,text,,
 135,templates\breathing.html,12,"Тухтай сууж эсвэл зогсоод, амьсгалаа аяархан ажиглаарай.",text,,
@@ -231,7 +231,7 @@
 230,templates\landing.html,27,"Өнөөдрийн зөвлөгөө, агуулга",text,"Өнөөдрийн зөвлөмж, агуулга",нэр томьёо
 231,templates\landing.html,40,Танд зориулсан,text,,
 232,templates\landing.html,40,Өнөөдөр тайван амьсгалах мөч гаргаарай,text,Өнөөдөр тайван амьсгалах хором гаргаарай,үг сонголт: «мөч» нь «хором» биш
-233,templates\landing.html,40,"Муудитай хамт 4 секунд амьсгал аваад, тухтай байвал түр бариад, 4 секундээр аажуухан гаргаарай. Амьсгалаа барихад тухгүй бол тэр алхмыг алгасаж болно.",text,"Муудитай хамт 4 секундын турш амьсгал аваад, тухтай байвал түр барьж, 4 секундын турш аажуухан гаргаарай. Амьсгалаа барихад тухгүй бол энэ алхмыг алгасаж болно.",найруулга
+233,templates\landing.html,40,"Мүүди-тэй хамт 4 секунд амьсгал аваад, тухтай байвал түр бариад, 4 секундээр аажуухан гаргаарай. Амьсгалаа барихад тухгүй бол тэр алхмыг алгасаж болно.",text,"Мүүди-тэй хамт 4 секундын турш амьсгал аваад, тухтай байвал түр барьж, 4 секундын турш аажуухан гаргаарай. Амьсгалаа барихад тухгүй бол энэ алхмыг алгасаж болно.",найруулга
 234,templates\landing.html,46,ХУВИЙН МЭДЭЭЛЛИЙН БОДЛОГО,text,,
 235,templates\landing.html,46,Таны мэдээллийг хамгаална.,text,,
 236,templates\landing.html,46,"Бүртгэл, мэдрэмж, тэмдэглэл, чат, уулзалтын мэдээллийг зөвхөн эрх бүхий ажилтан харах боломжтой. Апп нь онош тавихгүй бөгөөд мэргэжлийн тусламжийг орлохгүй. Яаралтай үед 108 руу залгаж, итгэдэг насанд хүрсэн хүнээс тусламж хүсээрэй.",text,,
@@ -274,12 +274,12 @@
 273,templates\privacy.html,16,Яаралтай үед,text,,
 274,templates\privacy.html,16,Өөртөө хор хүргэх үг илэрвэл,text,Өөртөө хор учруулах тухай үг илэрвэл,нэр томьёо нэгтгэл
 275,templates\privacy.html,16,"руу залгаж, итгэдэг насанд хүрсэн хүнтэй холбогдоорой. Сэтгэл зүйчид нэн тэргүүнд мэдэгдэнэ.",text,,
-276,templates\profile.html,1,Муудигаа тохируулах · MoodMate,text,,
+276,templates\profile.html,1,Мүүдигээ тохируулах · MoodMate,text,,
 277,templates\profile.html,6,МИНИЙ ПРОФАЙЛ,text,,
-278,templates\profile.html,7,{{ name }} · Мууди,text,,
-279,templates\profile.html,14,Муудиныхаа өнгийг сонгоорой,text,Муудигийнхаа өнгийг сонгоорой,БИЧГИЙН АЛДАА: «Муудиныхаа» → «Муудигийнхаа»
+278,templates\profile.html,7,{{ name }} · Мүүди,text,,
+279,templates\profile.html,14,Мүүдигийнхээ өнгийг сонгоорой,text,Мүүдигийнхээ өнгийг сонгоорой,Нэршлийг «Мүүди» болгон нэгтгэв
 280,templates\profile.html,25,Нэг хэрэгсэл сонгох,text,Чимэглэл сонгох,нэр томьёо
-281,templates\profile.html,35,Муудигаа хадгалах,text,,
+281,templates\profile.html,35,Мүүдигээ хадгалах,text,,
 282,templates\psychologist.html,1,Сэтгэл зүйчийн самбар · MoodMate,text,,
 283,templates\psychologist.html,5,СЭТГЭЛИЙН АЖИГЛАЛТ,text,,
 284,templates\psychologist.html,5,Сэтгэл зүйчийн самбар,text,,

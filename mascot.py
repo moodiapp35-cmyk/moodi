@@ -1,4 +1,4 @@
-"""Мууди – MoodMate-ийн дүр (SVG-ээр код дотор зурагдана, гадаад зураг шаардахгүй).
+"""Мүүди – MoodMate-ийн дүр (SVG-ээр код дотор зурагдана, гадаад зураг шаардахгүй).
 
 mascot_svg(expr, color, size)   -> SVG текст
 mascot_img(expr, color, size)   -> Streamlit-д <img> болгон харуулах HTML (base64)
@@ -447,7 +447,7 @@ def _accessory(name: str, x: float, y: float, scales=None) -> str:
         "trucker_hat": ('<path d="M-27 7 Q-22 -21 0 -21 Q22 -21 27 7Z" fill="#58D8D0" stroke="#2B2D42" stroke-width="3"/>'
                         '<path d="M-27 0 Q0 -7 27 0 L27 8 H-27Z" fill="#FF82B2" stroke="#2B2D42" stroke-width="3"/>'
                         '<path d="M-15 -12 V-2 M-8 -16 V-3 M0 -17 V-4 M8 -16 V-3 M15 -12 V-2" stroke="#fff" stroke-width="2"/>'
-                        '<text x="0" y="-3" text-anchor="middle" font-size="7" font-weight="900" fill="#2B2D42" font-family="Arial">Мууди</text>'),
+                        '<text x="0" y="-3" text-anchor="middle" font-size="7" font-weight="900" fill="#2B2D42" font-family="Arial">Мүүди</text>'),
         "phone_charms": ('<rect x="-14" y="-25" width="28" height="50" rx="7" fill="#B99BFF" stroke="#2B2D42" stroke-width="3"/>'
                          '<rect x="-10" y="-19" width="20" height="38" rx="4" fill="#BDEAFF"/>'
                          + _heart(0, -4, 4, "#FF5C8A")

@@ -749,7 +749,7 @@ class MoodMateStageOneTests(unittest.TestCase):
         )
         breathing = self.client.get("/breathing")
         self.assertIn("4 · 4 · 4".encode("utf-8"), breathing.data)
-        self.assertNotIn("Муудитай хамт амьсгалын дасгал".encode("utf-8"), breathing.data)
+        self.assertNotIn("Мүүди-тэй хамт амьсгалын дасгал".encode("utf-8"), breathing.data)
         help_page = self.client.get("/help")
         self.assertNotIn(b"<textarea", help_page.data)
         student = self.client.get("/student")

@@ -47,7 +47,7 @@ if st.session_state.user is None:
             '<strong>Өнөөдрийн мэдрэмж</strong><span>Мэдрэмжээ сонгож тэмдэглээрэй</span></div>'
             '<div class="mm-login-feature"><div class="mm-login-feature-icon">'
             f'{mascot_img("happy", "#8FA3C7", 40)}</div>'
-            '<strong>Таны Мууди</strong><span>Муудигаа өөрийнхөөрөө тохируулаарай</span></div>'
+            '<strong>Таны Мүүди</strong><span>Мүүдигээ өөрийнхөөрөө тохируулаарай</span></div>'
             '<div class="mm-login-feature"><div class="mm-login-feature-icon">'
             f'{mascot_img("proud", "#7FD1A0", 40)}</div>'
             '<strong>7 хоногийн хандлага</strong><span>Тэмдэглэлээ эргэн хараарай</span></div>'

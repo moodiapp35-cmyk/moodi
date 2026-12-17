@@ -15,8 +15,8 @@ inject(night_mode)
 
 st.markdown(
     '<section class="mm-wellness-hero">'
-    '<div><div class="mm-wellness-kicker">Мууди · 4–4–4 хэмнэл</div>'
-    '<p>Муудитай хамт 4–4–4 хэмнэлээр амьсгалаа ажиглаарай.</p>'
+    '<div><div class="mm-wellness-kicker">Мүүди · 4–4–4 хэмнэл</div>'
+    '<p>Мүүди-тэй хамт 4–4–4 хэмнэлээр амьсгалаа ажиглаарай.</p>'
     '</div></section>',
     unsafe_allow_html=True,
 )
