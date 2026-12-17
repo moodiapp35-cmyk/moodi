@@ -1,0 +1,431 @@
+﻿id,файл,мөр,одоогийн_текст,төрөл
+1,components\avatar_customizer\index.html,90,Мууди дээр хэрэгсэл байрлуулах талбар,attr:aria-label
+2,components\avatar_customizer\index.html,91,Мууди,attr:alt
+3,components\avatar_customizer\index.html,94,Сонгох боломжтой хэрэгслүүд,attr:aria-label
+4,components\avatar_customizer\index.html,95,Нэг хэрэгсэл сонгоорой. Сонголт Мууди дээр шууд харагдана.,text
+5,components\avatar_customizer\index.html,97,${item.name} · Түгжээтэй,js
+6,components\breathing_guide\index.html,85,Муудитай хамт 4-4-4 амьсгалын дасгал,attr:aria-label
+7,components\breathing_guide\index.html,87,Амьсгалын хэмнэл дагаж буй Мууди,attr:aria-label
+8,components\breathing_guide\index.html,91,Дасгалаа эхлүүлэхэд бэлэн үү?,text
+9,components\breathing_guide\index.html,93,4 давталт · 4–4–4 хэмнэл,text
+10,components\breathing_guide\index.html,95,Эхлэх,text
+11,components\breathing_guide\index.html,96,Зогсоох,text
+12,components\breathing_guide\index.html,100,Муудитай хамт,text
+13,components\breathing_guide\index.html,101,Бэлэн болсон үедээ эхлээрэй. Амьсгалаа хүчлэх шаардлагагүй.,text
+14,components\breathing_guide\index.html,102,Дасгалын явц,attr:aria-label
+15,components\breathing_guide\index.html,105,Дасгал эхлээгүй байна,text
+16,components\breathing_guide\index.html,108,Амьсгалаа 4 секунд аваарай,js
+17,components\breathing_guide\index.html,108,Амьсгалаа 4 секунд зөөлөн бариарай,js
+18,components\breathing_guide\index.html,108,Амьсгалаа 4 секунд аажуухан гаргаарай,js
+19,components\breathing_guide\index.html,108,4 давталт · 4–4–4 хэмнэл,js
+20,components\breathing_guide\index.html,108,Эхлээрэй. Хүчлэх шаардлагагүй.,js
+21,components\breathing_guide\index.html,108,Дасгал эхлээгүй байна,js
+22,components\breathing_guide\index.html,108,Эхлэх,js
+23,components\breathing_guide\index.html,108,Нийт ${totalRounds} давталтын ${round}-р нь,js
+24,components\breathing_guide\index.html,108,Амьсгалаа хүчлэхгүйгээр өөрт эвтэйхэн хэмнэлээр дагаарай.,js
+25,components\breathing_guide\index.html,108,Дуусгахад хүссэн үедээ зогсоож болно,js
+26,components\breathing_guide\index.html,108,Дасгал дууслаа.,js
+27,components\breathing_guide\index.html,108,Өөртөө цаг гаргасанд баярлалаа.,js
+28,components\breathing_guide\index.html,108,"Одоо хэвийн амьсгалаа аваад, өөрийгөө яаж мэдэрч байгаагаа анзаараарай.",js
+29,components\breathing_guide\index.html,108,Дасгал дууслаа,js
+30,components\breathing_guide\index.html,108,Дахин хийх,js
+31,components\breathing_guide\index.html,108,Зогслоо,js
+32,components\breathing_guide\index.html,108,Дасгалаа зогсоож болно. Хэвийн амьсгалаа аваарай.,js
+33,components\breathing_guide\index.html,108,Дасгал зогссон,js
+34,templates\_trend.html,2,Сүүлийн 7 хоногийн нойрны чанар,attr:aria-label
+35,templates\_trend.html,11,Сүүлийн 7 хоногт нойрны бүртгэл алга.,text
+36,templates\admin_login.html,1,Администраторын нэвтрэлт · MoodMate,text
+37,templates\admin_login.html,6,"НУУЦЛАЛ, ХЯНАЛТ",text
+38,templates\admin_login.html,7,Администратороор нэвтрэх,text
+39,templates\admin_login.html,8,"Сэтгэл зүйчийн бүртгэл, эрх болон хариуцлагыг удирдах нэвтрэлт.",text
+40,templates\admin_login.html,12,Администраторын нэр,text
+41,templates\admin_login.html,15,Нууц үг,text
+42,templates\admin_login.html,18,Нэвтрэх,text
+43,templates\admin_psychologists.html,1,Сэтгэл зүйчийн удирдлага · MoodMate,text
+44,templates\admin_psychologists.html,6,УДИРДЛАГА,text
+45,templates\admin_psychologists.html,7,Сэтгэл зүйчийн бүртгэл,text
+46,templates\admin_psychologists.html,9,"Сургуулийн хариуцлага, эрх болон идэвхтэй байдал",text
+47,templates\admin_psychologists.html,15,Шинэ сэтгэл зүйч бүртгэх,text
+48,templates\admin_psychologists.html,19,Нэвтрэх нэр,text
+49,templates\admin_psychologists.html,20,Жишээ: psych01,attr:placeholder
+50,templates\admin_psychologists.html,22,Нууц үг,text
+51,templates\admin_psychologists.html,25,Овог,text
+52,templates\admin_psychologists.html,28,Нэр,text
+53,templates\admin_psychologists.html,31,И-мэйл,text
+54,templates\admin_psychologists.html,34,Сургууль,text
+55,templates\admin_psychologists.html,35,Сургуулийн нэр,attr:placeholder
+56,templates\admin_psychologists.html,37,Анги,text
+57,templates\admin_psychologists.html,38,"Жишээ: 7А, 8Б",attr:placeholder
+58,templates\admin_psychologists.html,40,Бүлэг,text
+59,templates\admin_psychologists.html,41,"Жишээ: A, Б",attr:placeholder
+60,templates\admin_psychologists.html,43,Бүртгэл үүсгэх,text
+61,templates\admin_psychologists.html,48,Бүртгэлтэй сэтгэл зүйчид,text
+62,templates\admin_psychologists.html,55,Сургууль,attr:placeholder
+63,templates\admin_psychologists.html,56,Анги,attr:placeholder
+64,templates\admin_psychologists.html,57,Бүлэг,attr:placeholder
+65,templates\admin_psychologists.html,59,Идэвхтэй,text
+66,templates\admin_psychologists.html,60,Идэвхгүй,text
+67,templates\admin_psychologists.html,62,Шинэ нууц үг (заавал биш),attr:placeholder
+68,templates\admin_psychologists.html,63,Хадгалах,text
+69,templates\admin_psychologists.html,69,Устгах,text
+70,templates\admin_psychologists.html,72,Сэтгэл зүйчийн бүртгэл алга.,text
+71,templates\algorithm.html,1,Алгоритмын шалгалт · MoodMate,text
+72,templates\algorithm.html,4,Алгоритмын шалгалт,text
+73,templates\algorithm.html,6,Жинхэнэ эерэг дохио,text
+74,templates\algorithm.html,7,Хуурамч эерэг дохио,text
+75,templates\algorithm.html,8,Хуурамч сөрөг дохио,text
+76,templates\algorithm.html,9,Илрүүлэх хувь,text
+77,templates\algorithm.html,10,Зөв илрүүлэх хувь,text
+78,templates\algorithm.html,13,Сурагч,text
+79,templates\algorithm.html,13,Туршилтын төлөв,text
+80,templates\algorithm.html,13,Анхаарлын түвшин,text
+81,templates\algorithm.html,13,Өөрчлөлтийн оноо,text
+82,templates\algorithm.html,13,Шалтгаан,text
+83,templates\appointments.html,1,Зөвлөгөөний хүсэлт · MoodMate,text
+84,templates\appointments.html,4,Сэтгэл зүйчийн зөвлөгөөний хүсэлт,text
+85,templates\appointments.html,6,Шинэ цаг бүртгэх,text
+86,templates\appointments.html,9,Сурагч,text
+87,templates\appointments.html,16,"Зөвлөгөөний огноо, цаг",text
+88,templates\appointments.html,19,Бүртгэх,text
+89,templates\appointments.html,23,Бүх хүсэлт,text
+90,templates\appointments.html,29,Сурагч {{ row.student_id }},text
+91,templates\appointments.html,36,Хадгалах,text
+92,templates\appointments.html,39,Зөвлөгөөний хүсэлт алга.,text
+93,templates\audit.html,1,Аюулгүй байдлын бүртгэл · MoodMate,text
+94,templates\audit.html,4,Аюулгүй байдлын бүртгэл,text
+95,templates\audit.html,6,Цаг,text
+96,templates\audit.html,6,Эрх,text
+97,templates\audit.html,6,Хэрэглэгч,text
+98,templates\audit.html,6,Үйлдэл,text
+99,templates\audit.html,6,Зорилго,text
+100,templates\audit.html,6,Тайлбар,text
+101,templates\audit.html,11,Бүртгэл алга.,text
+102,templates\base.html,15,Нүүр,text
+103,templates\base.html,16,Тэмдэглэл,text
+104,templates\base.html,17,Амьсгалын дасгал,text
+105,templates\base.html,18,Нойр,text
+106,templates\base.html,19,Тусламж,text
+107,templates\base.html,20,Чат,text
+108,templates\base.html,21,Зөвлөгөө,text
+109,templates\base.html,22,Тохиргоо,text
+110,templates\base.html,24,Сэтгэл зүйчийн цэс,attr:aria-label
+111,templates\base.html,25,Сэтгэл зүйчийн самбар,attr:aria-label
+112,templates\base.html,25,Самбар,text
+113,templates\base.html,26,Зөвлөгөөний хүсэлтүүд,attr:aria-label
+114,templates\base.html,26,Хүсэлт,text
+115,templates\base.html,27,Агуулга удирдах,attr:aria-label
+116,templates\base.html,27,Агуулга,text
+117,templates\base.html,28,Багшийн бүртгэл удирдах,attr:aria-label
+118,templates\base.html,28,Багш,text
+119,templates\base.html,29,Аюулгүй байдлын бүртгэл,attr:aria-label
+120,templates\base.html,29,Аюулгүй байдал,text
+121,templates\base.html,30,Алгоритмын шалгалт,attr:aria-label
+122,templates\base.html,30,Алгоритм,text
+123,templates\base.html,31,Нууцлал,attr:aria-label
+124,templates\base.html,31,Нууцлал,text
+125,templates\base.html,34,Нэгтгэсэн дүн,text
+126,templates\base.html,36,Эцэг эхийн хандалт,text
+127,templates\base.html,38,Сэтгэл зүйчийн удирдлага,text
+128,templates\base.html,39,Аюулгүй байдлын бүртгэл,text
+129,templates\base.html,44,Гарах,text
+130,templates\breathing.html,1,Амьсгалын дасгал · MoodMate,text
+131,templates\breathing.html,4,Муудитай хамт амьсгалын дасгал,text
+132,templates\breathing.html,7,Амьсгалын хэмнэлийг дагаж буй Мууди,attr:aria-label
+133,templates\breathing.html,9,4 · 4 · 4 АМЬСГАЛЫН ХЭМНЭЛ,text
+134,templates\breathing.html,10,Дасгалаа эхлүүлэхэд бэлэн үү?,text
+135,templates\breathing.html,12,"Тухтай сууж эсвэл зогсоод, амьсгалаа аяархан ажиглаарай.",text
+136,templates\breathing.html,13,Дасгал эхлүүлэх,text
+137,templates\breathing.html,18,Дасгалыг дуусгах,text
+138,templates\breathing.html,21,Амьсгаа авах · ${round}-р давталт,js
+139,templates\breathing.html,21,"Амьсгаагаа хамраараа аажмаар авч, биеэ тайван байлгаарай.",js
+140,templates\breathing.html,21,Амьсгалаа түр барих · ${round}-р давталт,js
+141,templates\breathing.html,21,Хэрэв тухтай байвал амьсгалаа богино хугацаанд бариарай. Мөрөө суллаарай.,js
+142,templates\breathing.html,21,Амьсгалаа гаргах · ${round}-р давталт,js
+143,templates\breathing.html,21,"Амьсгалаа амаараа аажмаар, зөөлөн гаргаарай.",js
+144,templates\breathing.html,21,Дасгал дууслаа,js
+145,templates\breathing.html,21,"4 · 4 · 4 амьсгалын дасгал дууслаа. Бие, сэтгэлдээ ямар мэдрэмж төрж байгааг анзаараарай.",js
+146,templates\chat.html,1,Мэдрэмжийн чат · MoodMate,text
+147,templates\chat.html,7,СЭТГЭЛ ЗҮЙЧТЭЙ ХОЛБОЛТ,text
+148,templates\chat.html,7,СУРАГЧТАЙ ХОЛБОЛТ,text
+149,templates\chat.html,8,Сэтгэл зүйчтэй чат,text
+150,templates\chat.html,8,{{ name }}тэй чат,text
+151,templates\chat.html,11,Энэ чат яаралтай тусламжийн үйлчилгээ биш. Яаралтай аюул тулгарвал 108 руу залгаарай.,text
+152,templates\chat.html,20,Одоогоор зурвас алга.,text
+153,templates\chat.html,25,Зурвас,text
+154,templates\chat.html,28,Илгээх,text
+155,templates\content_admin.html,1,Агуулгын удирдлага · MoodMate,text
+156,templates\content_admin.html,4,"Зөвлөгөө, нийтлэл, дасгал, тест",text
+157,templates\content_admin.html,6,Шинэ агуулга,text
+158,templates\content_admin.html,9,Гарчиг,text
+159,templates\content_admin.html,12,Төрөл,text
+160,templates\content_admin.html,14,Зөвлөгөө,text
+161,templates\content_admin.html,15,Нийтлэл,text
+162,templates\content_admin.html,16,Дасгал,text
+163,templates\content_admin.html,17,Тест,text
+164,templates\content_admin.html,20,Төлөв,text
+165,templates\content_admin.html,22,Ноорог,text
+166,templates\content_admin.html,23,Нийтэлсэн,text
+167,templates\content_admin.html,26,Агуулга,text
+168,templates\content_admin.html,29,Хадгалах,text
+169,templates\content_admin.html,33,Агуулгын жагсаалт,text
+170,templates\content_admin.html,51,Шинэчлэх,text
+171,templates\content_admin.html,54,Агуулга алга.,text
+172,templates\help.html,1,Тусламж · MoodMate,text
+173,templates\help.html,4,Тусламж,text
+174,templates\help.html,7,Танд яаралтай тусламж хэрэгтэй байж болзошгүй,text
+175,templates\help.html,8,"108 руу залгаж, итгэдэг насанд хүрсэн хүнтэй хамт байгаарай.",text
+176,templates\help.html,9,108 руу залгах,text
+177,templates\help.html,14,Яаралтай үед,text
+178,templates\help.html,15,"Аюулгүй газар очиж, итгэдэг насанд хүрсэн хүнд мэдэгдээрэй. Яаралтай тусламж хэрэгтэй бол 108 руу залгаарай.",text
+179,templates\help.html,18,Сэтгэл зүйчтэй ярилцах,text
+180,templates\help.html,19,"Сургуулийн сэтгэл зүйчтэй уулзах хүсэлт илгээгээд, тохирсон цагаа батлуулаарай.",text
+181,templates\help.html,22,Нууцлал,text
+182,templates\help.html,23,"Сурагч өөрийн мэдээллийг харна. Багш зөвхөн нэргүй нэгтгэсэн статистик, дүнг харах эрхтэй.",text
+183,templates\help.html,28,"Нийтэлсэн зөвлөгөө, дасгал, тест",text
+184,templates\history.html,1,Миний түүх · MoodMate,text
+185,templates\history.html,4,Миний түүх,text
+186,templates\history.html,6,Мэдрэмжийн бүртгэл,text
+187,templates\history.html,10,"{{ row.feeling or ""Мэдрэмж бүртгэгдсэн"" }}",text
+188,templates\history.html,10,Сэтгэл санааны үнэлгээ {{ row.mood }}/5,text
+189,templates\history.html,14,Одоохондоо мэдрэмжийн бүртгэл алга.,text
+190,templates\history.html,18,Сүүлийн 30 хоногийн нойр,text
+191,templates\history.html,22,Чанар {{ log.quality }}/5,text
+192,templates\history.html,26,Одоохондоо нойрны бүртгэл алга.,text
+193,templates\journal.html,1,Миний тэмдэглэл · MoodMate,text
+194,templates\journal.html,6,ӨДӨРИЙН ТЭМДЭГЛЭЛ,text
+195,templates\journal.html,7,Миний тэмдэглэл,text
+196,templates\journal.html,9,"Мэдрэмжээ бичиж, зураг оруулж эсвэл зурж илэрхийлээрэй.",text
+197,templates\journal.html,15,Бичвэр,text
+198,templates\journal.html,16,Өнөөдөр юу анзаарсан бэ?,attr:placeholder
+199,templates\journal.html,18,Зурах хэрэгсэл,attr:aria-label
+200,templates\journal.html,19,Үзэг,text
+201,templates\journal.html,20,Маркер,text
+202,templates\journal.html,21,Арилгагч,text
+203,templates\journal.html,22,Өнгө,text
+204,templates\journal.html,25,Зурах зузаан,text
+205,templates\journal.html,28,Буцаах,text
+206,templates\journal.html,29,Цэвэрлэх,text
+207,templates\journal.html,31,Зураг оруулах,text
+208,templates\journal.html,34,Зурж илэрхийлэх,text
+209,templates\journal.html,38,Хадгалах,text
+210,templates\journal.html,41,"Бичвэр бичих, зураг оруулах эсвэл зурах боломжтой",text
+211,templates\journal.html,42,Өөрт тохирох хэлбэрээ сонгоорой.,text
+212,templates\journal.html,46,Өмнөх оруулгууд,text
+213,templates\journal.html,51,Тэмдэглэлд зурсан зураг,attr:alt
+214,templates\journal.html,52,Оруулсан зураг,attr:alt
+215,templates\journal.html,55,Тэмдэглэл алга.,text
+216,templates\landing.html,1,MoodMate · Өөрийгөө тайван ойлгоорой,text
+217,templates\landing.html,6,СЭТГЭЛИЙН БОЛОВСРОЛ · НУУЦЛАЛ · ТУСЛАМЖ,text
+218,templates\landing.html,7,"Өөрийгөө ойлгож,",text
+219,templates\landing.html,7,өдөр бүрийг итгэлтэй угтаарай.,text
+220,templates\landing.html,8,"MoodMate нь мэдрэмжээ таньж тэмдэглэх, нойрныхоо хэв маягийг ажиглах, тайвшрах дасгал хийх, мэргэжлийн сэтгэл зүйчтэй холбогдоход туслах орчин юм.",text
+221,templates\landing.html,10,Нэвтрэх,text
+222,templates\landing.html,11,Бүртгүүлэх,text
+223,templates\landing.html,20,Мэдрэмжээ ажиглаарай,text
+224,templates\landing.html,20,"Өдрийн мэдрэмжээ богино, энгийн алхмаар бүртгээрэй.",text
+225,templates\landing.html,21,Нойроо ажиглаарай,text
+226,templates\landing.html,21,"Унтсан, сэрсэн цаг болон нойрны чанараа нэг дор бүртгээрэй.",text
+227,templates\landing.html,22,Тусламж аваарай,text
+228,templates\landing.html,22,"Сэтгэл зүйчтэй холбогдож, зөвлөгөө авах хүсэлтээ илгээгээрэй.",text
+229,templates\landing.html,27,СЭТГЭЛ ЗҮЙЧИЙН НИЙТЭЛСЭН ЗӨВЛӨГӨӨ,text
+230,templates\landing.html,27,"Өнөөдрийн зөвлөгөө, агуулга",text
+231,templates\landing.html,40,Танд зориулсан,text
+232,templates\landing.html,40,Өнөөдөр тайван амьсгалах мөч гаргаарай,text
+233,templates\landing.html,40,"Муудитай хамт 4 секунд амьсгал аваад, тухтай байвал түр бариад, 4 секундээр аажуухан гаргаарай. Амьсгалаа барихад тухгүй бол тэр алхмыг алгасаж болно.",text
+234,templates\landing.html,46,ХУВИЙН МЭДЭЭЛЛИЙН БОДЛОГО,text
+235,templates\landing.html,46,Таны мэдээллийг хамгаална.,text
+236,templates\landing.html,46,"Бүртгэл, мэдрэмж, тэмдэглэл, чат, уулзалтын мэдээллийг зөвхөн эрх бүхий ажилтан харах боломжтой. Апп нь онош тавихгүй бөгөөд мэргэжлийн тусламжийг орлохгүй. Яаралтай үед 108 руу залгаж, итгэдэг насанд хүрсэн хүнээс тусламж хүсээрэй.",text
+237,templates\login.html,1,Нэвтрэх · MoodMate,text
+238,templates\login.html,9,Өнөөдрийн сэтгэл санаагаа тайван тэмдэглээрэй,text
+239,templates\login.html,14,Хэнээр нэвтрэх вэ?,text
+240,templates\login.html,15,Сурагч,text
+241,templates\login.html,16,Сэтгэл зүйч,text
+242,templates\login.html,17,Багш,text
+243,templates\login.html,19,Хэрэглэгчийн нэр,text
+244,templates\login.html,22,Нууц үг,text
+245,templates\login.html,25,Нэвтрэх,text
+246,templates\login.html,27,Шинэ бүртгэл үүсгэх,text
+247,templates\login.html,28,Туршилтын хувилбар. Туршилтын бүртгэл бүрийн нууц үг: demo1234,text
+248,templates\login.html,29,"MoodMate нь сэтгэл зүйн боловсрол олгож, эрсдэлийн дохиог эрт илрүүлэхэд туслах зорилготой. Таны хувийн мэдээллийг зөвхөн хандах эрхтэй хүмүүс харах боломжтой.",text
+249,templates\login.html,30,"Нууцлал, өгөгдөл хэнд харагдах вэ?",text
+250,templates\parent.html,1,Эцэг эхийн мэдээлэл · MoodMate,text
+251,templates\parent.html,4,Эцэг эхийн хандалт,text
+252,templates\parent.html,6,{{ name }}-д зориулсан зөвшөөрөлтэй хандалт,text
+253,templates\parent.html,8,Сэтгэл санааны дундаж үнэлгээ:,text
+254,templates\parent.html,10,Одоохондоо сэтгэл санааны үнэлгээний бүртгэл алга.,text
+255,templates\parent.html,12,"Зөвшөөрөлгүйгээр чат, ярианы бүрэн хуулбар харах эрхгүй.",text
+256,templates\parent.html,15,"Яаралтай үед 108 руу залгаж, итгэдэг насанд хүрсэн хүнтэй холбогдоорой.",text
+257,templates\privacy.html,1,Нууцлал · MoodMate,text
+258,templates\privacy.html,5,ТАНЫ МЭДЭЭЛЛИЙН АЮУЛГҮЙ БАЙДАЛ,text
+259,templates\privacy.html,5,Хэн юу харах вэ?,text
+260,templates\privacy.html,6,Аюулгүй байдал,attr:aria-label
+261,templates\privacy.html,9,С,text
+262,templates\privacy.html,9,Сурагч,text
+263,templates\privacy.html,9,"Өөрийн мэдрэмж, нойр, тэмдэглэл",text
+264,templates\privacy.html,10,СЗ,text
+265,templates\privacy.html,10,Сэтгэл зүйч,text
+266,templates\privacy.html,10,"Хяналт, эрсдэлийн дохио, мэргэжлийн дүгнэлт",text
+267,templates\privacy.html,11,Б,text
+268,templates\privacy.html,11,Багш,text
+269,templates\privacy.html,11,Зөвхөн нэргүй нэгтгэсэн дүн,text
+270,templates\privacy.html,12,ЭХ,text
+271,templates\privacy.html,12,Эцэг эх,text
+272,templates\privacy.html,12,"Зөвшөөрөлтэй, хязгаарлагдсан мэдээлэл",text
+273,templates\privacy.html,16,Яаралтай үед,text
+274,templates\privacy.html,16,Өөртөө хор хүргэх үг илэрвэл,text
+275,templates\privacy.html,16,"руу залгаж, итгэдэг насанд хүрсэн хүнтэй холбогдоорой. Сэтгэл зүйчид нэн тэргүүнд мэдэгдэнэ.",text
+276,templates\profile.html,1,Муудигаа тохируулах · MoodMate,text
+277,templates\profile.html,6,МИНИЙ ПРОФАЙЛ,text
+278,templates\profile.html,7,{{ name }} · Мууди,text
+279,templates\profile.html,14,Муудиныхаа өнгийг сонгоорой,text
+280,templates\profile.html,25,Нэг хэрэгсэл сонгох,text
+281,templates\profile.html,35,Муудигаа хадгалах,text
+282,templates\psychologist.html,1,Сэтгэл зүйчийн самбар · MoodMate,text
+283,templates\psychologist.html,5,СЭТГЭЛИЙН АЖИГЛАЛТ,text
+284,templates\psychologist.html,5,Сэтгэл зүйчийн самбар,text
+285,templates\psychologist.html,5,{{ school }} · зөвхөн энэ сургуулийн туршилтын өгөгдөл,text
+286,templates\psychologist.html,9,Түвшин,text
+287,templates\psychologist.html,17,Анги,text
+288,templates\psychologist.html,24,Бүлэг,text
+289,templates\psychologist.html,31,Сурагч,text
+290,templates\psychologist.html,37,Огноо,text
+291,templates\psychologist.html,40,Шүүх,text
+292,templates\psychologist.html,43,Шуурхай үйлдэл,text
+293,templates\psychologist.html,45,Тайлан татах,text
+294,templates\psychologist.html,46,Хүсэлтүүд,text
+295,templates\psychologist.html,47,Агуулга удирдах,text
+296,templates\psychologist.html,48,Багшийн бүртгэл,text
+297,templates\psychologist.html,52,Өнөөдрийн анхаарах сурагчид,text
+298,templates\psychologist.html,60,Чат,text
+299,templates\psychologist.html,65,Одоогоор анхаарах шаардлагатай дохио алга.,text
+300,templates\psychologist.html,69,Тодорхой эрсдэлийн дохио,text
+301,templates\psychologist.html,74,Сурагчийн дугаар {{ signal.student_id }},text
+302,templates\psychologist.html,81,Тодорхой эрсдэлийн дохио илэрсэнгүй.,text
+303,templates\psychologist.html,83,Эдгээр дохио нь онош биш. Эцсийн дүгнэлтийг сэтгэл зүйч гаргана.,text
+304,templates\psychologist.html,86,Улаан,text
+305,templates\psychologist.html,86,"{{ results|selectattr(""level"",""equalto"",""Улаан"")|list|length }}",text
+306,templates\psychologist.html,87,Шар,text
+307,templates\psychologist.html,87,"{{ results|selectattr(""level"",""equalto"",""Шар"")|list|length }}",text
+308,templates\psychologist.html,88,Ярилцах хүсэлт,text
+309,templates\psychologist.html,89,Сэтгэл санааны дундаж,text
+310,templates\psychologist.html,90,7 хоногийн нойрны дундаж,text
+311,templates\psychologist.html,91,Бүртгэлтэй өдрийн эзлэх хувь,text
+312,templates\psychologist.html,94,Мэдрэмжийн бүлгүүд,text
+313,templates\psychologist.html,104,Хариу хүлээж буй зөвлөгөөний хүсэлт,text
+314,templates\psychologist.html,108,Сурагчийн дугаар {{ request.student_id }} · {{ request.scheduled_at }},text
+315,templates\psychologist.html,112,Хүлээгдэж буй хүсэлт алга.,text
+316,templates\psychologist.html,116,Шалтгаан,text
+317,templates\psychologist.html,125,Туршилтын бүртгэлийг устгах,text
+318,templates\psychologist_teachers.html,1,Багшийн бүртгэл · MoodMate,text
+319,templates\psychologist_teachers.html,6,СЭТГЭЛ ЗҮЙЧИЙН УДИРДЛАГА,text
+320,templates\psychologist_teachers.html,7,Багшийн бүртгэл,text
+321,templates\psychologist_teachers.html,9,{{ school }} · зөвхөн энэ сургуулийн багш нар,text
+322,templates\psychologist_teachers.html,15,Шинэ багш нэмэх,text
+323,templates\psychologist_teachers.html,19,Нэвтрэх нэр,text
+324,templates\psychologist_teachers.html,22,Түр нууц үг,text
+325,templates\psychologist_teachers.html,25,Овог,text
+326,templates\psychologist_teachers.html,28,Нэр,text
+327,templates\psychologist_teachers.html,31,И-мэйл,text
+328,templates\psychologist_teachers.html,34,Багш нэмэх,text
+329,templates\psychologist_teachers.html,39,Бүртгэлтэй багш нар,text
+330,templates\psychologist_teachers.html,46,Нэр,attr:placeholder
+331,templates\psychologist_teachers.html,46,Нэр,attr:aria-label
+332,templates\psychologist_teachers.html,47,Овог,attr:placeholder
+333,templates\psychologist_teachers.html,47,Овог,attr:aria-label
+334,templates\psychologist_teachers.html,48,И-мэйл,attr:placeholder
+335,templates\psychologist_teachers.html,48,И-мэйл,attr:aria-label
+336,templates\psychologist_teachers.html,49,Бүртгэлийн төлөв,attr:aria-label
+337,templates\psychologist_teachers.html,50,Идэвхтэй,text
+338,templates\psychologist_teachers.html,51,Идэвхгүй,text
+339,templates\psychologist_teachers.html,53,Шинэ нууц үг (заавал биш),attr:placeholder
+340,templates\psychologist_teachers.html,53,Шинэ нууц үг,attr:aria-label
+341,templates\psychologist_teachers.html,54,Хадгалах,text
+342,templates\psychologist_teachers.html,57,Одоогоор багшийн бүртгэл алга.,text
+343,templates\register.html,1,Шинэ бүртгэл · MoodMate,text
+344,templates\register.html,7,MOODMATE-Д БҮРТГҮҮЛЭХ,text
+345,templates\register.html,8,Бүртгэл үүсгээд MoodMate-аа ашиглаж эхлээрэй,text
+346,templates\register.html,9,"MoodMate нь сэтгэл зүйн боловсрол олгож, шаардлагатай үед сэтгэл зүйчтэй холбогдоход тусална. Хувийн мэдээллийг зөвхөн хандах эрхтэй хүмүүс харах боломжтой.",text
+347,templates\register.html,15,Сургуулийн нэр,text
+348,templates\register.html,16,Жишээ: Сургуулийн №1,attr:placeholder
+349,templates\register.html,18,Анги,text
+350,templates\register.html,19,Жишээ: 7А,attr:placeholder
+351,templates\register.html,21,Бүлэг,text
+352,templates\register.html,22,Жишээ: A,attr:placeholder
+353,templates\register.html,24,Овог,text
+354,templates\register.html,25,Овог,attr:placeholder
+355,templates\register.html,27,Нэр,text
+356,templates\register.html,28,Нэр,attr:placeholder
+357,templates\register.html,30,И-мэйл,text
+358,templates\register.html,33,Нууц үг,text
+359,templates\register.html,34,Дор хаяж 8 тэмдэгт,attr:placeholder
+360,templates\register.html,36,Нууц үг давтах,text
+361,templates\register.html,42,"Миний мэдээллийг сэтгэл зүйн боловсрол, эрсдэлийн дохио илрүүлэх зорилгоор ашиглах, зөвшөөрөлгүй гуравдагч этгээдэд дамжуулахгүйг ойлголоо.",text
+362,templates\register.html,44,Бүртгэл үүсгэх,text
+363,templates\register.html,45,Нэвтрэх хуудас руу буцах,text
+364,templates\sleep.html,1,Нойр ба амралт · MoodMate,text
+365,templates\sleep.html,4,Нойр ба амралт,text
+366,templates\sleep.html,9,Өнөөдрийн нойр,text
+367,templates\sleep.html,10,Унтаж орсон цаг,text
+368,templates\sleep.html,13,Сэрсэн цаг,text
+369,templates\sleep.html,16,Нойрны чанар,text
+370,templates\sleep.html,18,Сонгох,text
+371,templates\sleep.html,20,Маш муу амарсан,text
+372,templates\sleep.html,20,Сул амарсан,text
+373,templates\sleep.html,20,Дунд зэрэг амарсан,text
+374,templates\sleep.html,20,Сайн амарсан,text
+375,templates\sleep.html,20,Маш сайхан амарсан,text
+376,templates\sleep.html,24,Хадгалах,text
+377,templates\sleep.html,27,Нойрны богино зөвлөмж,text
+378,templates\sleep.html,28,Тогтмол хуваарь,text
+379,templates\sleep.html,28,"Өдөр бүр ойролцоо цагт унтаж, сэрэхийг хичээгээрэй.",text
+380,templates\sleep.html,29,Дэлгэцээс завсарлаарай,text
+381,templates\sleep.html,29,Унтахаас 30 минутын өмнө дэлгэцээ түр тавиад үзээрэй.,text
+382,templates\sleep.html,30,Тайван орчин,text
+383,templates\sleep.html,30,"Унтлагын өрөөг сэрүүхэн, гэрэл багатай, чимээ багатай байлгаарай.",text
+384,templates\sleep.html,34,7 хоногийн нойрны чанар,text
+385,templates\sleep.html,36,30 хоногийн нойрны чанар,text
+386,templates\sleep.html,40,Чанар: {{ log.quality }}/5,text
+387,templates\sleep.html,42,Одоохондоо нойрны бүртгэл алга.,text
+388,templates\student.html,1,Өнөөдрийн мэдрэмж · MoodMate,text
+389,templates\student.html,6,ӨНӨӨДРИЙН ЗАМ,text
+390,templates\student.html,6,"Өдрийн мэнд, {{ name }}!",text
+391,templates\student.html,7,Бүртгэсэн өдөр,text
+392,templates\student.html,12,← Буцах,text
+393,templates\student.html,16,Энэ мэдрэмж юу вэ?,text
+394,templates\student.html,17,Бие махбодод ямар шинж илэрч болох вэ?,text
+395,templates\student.html,18,Юунаас болж болох вэ?,text
+396,templates\student.html,19,Одоо юу хийж болно?,text
+397,templates\student.html,21,Зөвлөгөө:,text
+398,templates\student.html,25,Ярилцах хүсэлт илгээх,text
+399,templates\student.html,29,Мэдрэмжийн бүлгээ сонгоорой,text
+400,templates\student.html,39,← Бүлэгт буцах,text
+401,templates\student.html,56,СҮҮЛИЙН 7 ХОНОГ,text
+402,templates\student.html,57,Таны долоо хоногийн мэдрэмж,text
+403,templates\student.html,69,Энэ долоо хоногт мэдрэмж бүртгэгдээгүй байна.,text
+404,templates\student_appointments.html,1,Сэтгэл зүйчээс зөвлөгөө · MoodMate,text
+405,templates\student_appointments.html,4,Сэтгэл зүйчээс зөвлөгөө авах,text
+406,templates\student_appointments.html,5,Тохиромжтой огноо сонгоод хүсэлт илгээхэд сэтгэл зүйч батлах эсвэл өөр цаг санал болгоно.,text
+407,templates\student_appointments.html,8,"Хүссэн огноо, цаг",text
+408,templates\student_appointments.html,11,Хүсэлт илгээх,text
+409,templates\student_appointments.html,14,Миний зөвлөгөөний хүсэлтүүд,text
+410,templates\student_appointments.html,18,Зөвлөгөөний хүсэлт алга.,text
+411,templates\teacher.html,1,Багшийн нэгтгэсэн дүн · MoodMate,text
+412,templates\teacher.html,4,Ангийн хяналтын самбар,text
+413,templates\teacher.html,5,{{ school }} · {{ aggregate.iloc[0].class_name }} · Зөвхөн энэ ангийн нэргүй нэгтгэсэн дүн,text
+414,templates\teacher.html,8,Сурагчдын тоо,text
+415,templates\teacher.html,9,Сэтгэл санааны дундаж үнэлгээ,text
+416,templates\teacher.html,10,Нийт сэтгэл санааны бүртгэл,text
+417,templates\teacher.html,14,Сэтгэл зүйчийн зөвлөгөө ба цаг авах,text
+418,templates\teacher.html,17,Багш өөрийн ангийн сурагчдын мэдээллийн бүрэн хуулбарыг харах эрхгүй.,text
+419,templates\teacher_advice.html,1,Сэтгэл зүйчийн зөвлөгөө · MoodMate,text
+420,templates\teacher_advice.html,5,"{{ school }} · {{ assigned_class or ""Бүх анги"" }}",text
+421,templates\teacher_advice.html,5,Сэтгэл зүйчийн зөвлөгөө,text
+422,templates\teacher_advice.html,6,Ангийн зөвлөмж болон цагийн хүсэлт,text
+423,templates\teacher_advice.html,9,"Нийтэлсэн зөвлөгөө, агуулга",text
+424,templates\teacher_advice.html,21,Одоогоор сэтгэл зүйчийн зөвлөгөө нийтлээгүй байна.,text
+425,templates\teacher_advice.html,27,Сурагч,text
+426,templates\teacher_advice.html,34,Цагийн хүсэлт,text
+427,templates\teacher_advice.html,37,Зөвлөгөө авах хүсэлт илгээх,text
+428,templates\teacher_advice.html,41,Ангийн цагийн хүсэлтүүд,text
+429,templates\teacher_advice.html,43,Сурагч {{ row.student_id }},text
+430,templates\teacher_advice.html,45,Цагийн хүсэлт алга.,text

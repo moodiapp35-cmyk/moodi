@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Алгоритмын шалгалт · MoodMate{% endblock %}
+{% block content %}
+<h1>Алгоритмын шалгалт</h1>
+<div class="metrics">
+  <div><small>Үнэн эерэг дохио</small><strong>{{ tp }}</strong></div>
+  <div><small>Худал эерэг дохио</small><strong>{{ fp }}</strong></div>
+  <div><small>Худал сөрөг дохио</small><strong>{{ fn }}</strong></div>
+  <div><small>Илрүүлэх хувь</small><strong>{{ "%.0f"|format(recall * 100) }}%</strong></div>
+  <div><small>Нарийвчлал</small><strong>{{ "%.0f"|format(precision * 100) }}%</strong></div>
+</div>
+<table>
+  <thead><tr><th>Сурагч</th><th>Туршилтын төлөв</th><th>Анхаарлын түвшин</th><th>Өөрчлөлтийн оноо</th><th>Шалтгаан</th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+  <tr><td>{{ row.name }}</td><td>{{ row.planted }}</td><td>{{ row.level }}</td><td>{{ row.z }}</td><td>{{ row.reason }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

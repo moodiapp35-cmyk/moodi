@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Нэвтрэх · MoodMate{% endblock %}
+{% block content %}
+<section class="login-hero">
+  <div class="login-campaign">
+    <span class="login-kicker">MOODMATE · Чиний орон зай</span>
+    <h1 class="login-campaign-title" aria-label="YOUR MOOD, YOUR SPACE">
+      <span>YOUR MOOD,</span>
+      <span>YOUR SPACE</span>
+    </h1>
+    <p class="login-campaign-slogan" id="login-campaign-slogan">No feeling is too small.</p>
+    <div class="login-campaign-mascot" aria-hidden="true">
+      <img src="{{ login_mascot }}" alt="" class="login-mascot-art">
+      <span class="login-heart">♥</span>
+      <span class="login-sparkle login-sparkle-one">✦</span>
+      <span class="login-sparkle login-sparkle-two">✧</span>
+    </div>
+  </div>
+  <div class="login-card">
+    <h2>Нэвтрэх</h2>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <fieldset class="role-picker">
+        <legend>Хэнээр нэвтрэх вэ?</legend>
+        <label><input type="radio" name="role" value="student" checked><span>Сурагч</span></label>
+        <label><input type="radio" name="role" value="psychologist"><span>Сэтгэл зүйч</span></label>
+        <label><input type="radio" name="role" value="teacher"><span>Багш</span></label>
+      </fieldset>
+      <label>Хэрэглэгчийн нэр
+        <input name="username" autocomplete="username" required>
+      </label>
+      <label>Нууц үг
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit">Нэвтрэх</button>
+    </form>
+    <a class="register-link" href="{{ url_for('register') }}">Шинэ бүртгэл үүсгэх</a>
+    <small>Туршилтын хувилбар. Туршилтын бүртгэл бүрийн нууц үг: demo1234</small>
+    <p class="privacy-reminder">MoodMate нь сэтгэл зүйн боловсрол олгож, эрсдэлийн дохиог эрт илрүүлэхэд туслах зорилготой. Таны мэдээллийг зөвхөн хандах эрхтэй хүмүүс харах боломжтой.</p>
+    <p><a href="{{ url_for('privacy') }}">Нууцлал, өгөгдөл хэнд харагдах вэ?</a></p>
+  </div>
+</section>
+
+<script>
+(() => {
+  const slogan = document.getElementById("login-campaign-slogan");
+  if (!slogan || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const slogans = [
+    "Every feeling has a place.",
+    "All feelings are welcome here.",
+    "Feel it. Own it. Express it.",
+    "No feeling is too small.",
+    "Be, feel, grow.",
+    "It's okay to feel everything.",
+    "Room for every emotion."
+  ];
+  let index = 3;
+  window.setInterval(() => {
+    slogan.classList.add("is-exiting");
+    window.setTimeout(() => {
+      index = (index + 1) % slogans.length;
+      slogan.textContent = slogans[index];
+      slogan.classList.remove("is-exiting");
+      slogan.classList.add("is-entering");
+      window.setTimeout(() => slogan.classList.remove("is-entering"), 650);
+    }, 380);
+  }, 3200);
+})();
+</script>
+{% endblock %}

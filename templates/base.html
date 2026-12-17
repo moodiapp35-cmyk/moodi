@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}MoodMate{% endblock %}</title>
+  <script>
+    (() => {
+      const savedTheme = localStorage.getItem("moodmate-theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme =
+        savedTheme === "dark" || savedTheme === "light"
+          ? savedTheme
+          : (prefersDark ? "dark" : "light");
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% if session.get("user") %}
+  <nav class="app-nav{% if session.user.role == 'psychologist' %} app-nav-psychologist{% endif %}">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">M</span><span>MoodMate</span></a>
+    {% if session.user.role == "student" %}
+      <a class="nav-link" data-nav="student" href="{{ url_for('student') }}"><span class="nav-icon">⌂</span><span>Нүүр</span></a>
+      <a class="nav-link" data-nav="journal" href="{{ url_for('journal') }}"><span class="nav-icon">✎</span><span>Тэмдэглэл</span></a>
+      <a class="nav-link" data-nav="breathing" href="{{ url_for('breathing') }}"><span class="nav-icon">◌</span><span>Амьсгалын дасгал</span></a>
+      <a class="nav-link" data-nav="sleep" href="{{ url_for('sleep') }}"><span class="nav-icon">☾</span><span>Нойр</span></a>
+      <a class="nav-link" data-nav="help" href="{{ url_for('help_page') }}"><span class="nav-icon">♡</span><span>Тусламж</span></a>
+      <a class="nav-link" data-nav="chat" href="{{ url_for('student_chat') }}"><span class="nav-icon">•••</span><span>Чат</span></a>
+      <a class="nav-link" data-nav="advice" href="{{ url_for('student_appointments') }}"><span class="nav-icon">◷</span><span>Зөвлөгөө</span></a>
+      <a class="nav-link nav-profile" data-nav="profile" href="{{ url_for('profile') }}"><span class="nav-icon">●</span><span>Тохиргоо</span></a>
+    {% elif session.user.role == "psychologist" %}
+      <div class="role-nav psychologist-links" aria-label="Сэтгэл зүйчийн цэс">
+        <a class="nav-link" data-nav="psychologist" aria-label="Сэтгэл зүйчийн самбар" href="{{ url_for('psychologist') }}"><span class="nav-icon">⌂</span><span>Самбар</span></a>
+        <a class="nav-link" data-nav="psychologist-appointments" aria-label="Зөвлөгөөний хүсэлтүүд" href="{{ url_for('psychologist_appointments') }}"><span class="nav-icon">◷</span><span>Хүсэлт</span></a>
+        <a class="nav-link" data-nav="psychologist-content" aria-label="Агуулга удирдах" href="{{ url_for('psychologist_content') }}"><span class="nav-icon">▤</span><span>Агуулга</span></a>
+        <a class="nav-link" data-nav="psychologist-teachers" aria-label="Багшийн бүртгэл удирдах" href="{{ url_for('psychologist_teachers') }}"><span class="nav-icon">♙</span><span>Багш</span></a>
+        <a class="nav-link" data-nav="psychologist-audit" aria-label="Аюулгүй байдлын бүртгэл" href="{{ url_for('psychologist_audit') }}"><span class="nav-icon">♡</span><span>Аюулгүй байдал</span></a>
+        <a class="nav-link" data-nav="algorithm" aria-label="Алгоритмын шалгалт" href="{{ url_for('algorithm') }}"><span class="nav-icon">✓</span><span>Алгоритм</span></a>
+        <a class="nav-link nav-privacy" data-nav="privacy" aria-label="Нууцлал" href="{{ url_for('privacy') }}"><span class="nav-icon">⌁</span><span>Нууцлал</span></a>
+      </div>
+    {% elif session.user.role == "teacher" %}
+      <a href="{{ url_for('teacher_dashboard') }}">Нэгтгэсэн дүн</a>
+    {% elif session.user.role == "parent" %}
+      <a href="{{ url_for('parent_dashboard') }}">Эцэг эхийн хандалт</a>
+    {% elif session.user.role == "admin" %}
+      <a href="{{ url_for('admin_psychologists') }}">Сэтгэл зүйчийн удирдлага</a>
+      <a href="{{ url_for('psychologist_audit') }}">Аюулгүй байдлын бүртгэл</a>
+    {% endif %}
+    {% if session.user.role != "psychologist" %}
+    <a class="nav-link nav-privacy" href="{{ url_for('privacy') }}"><span class="nav-icon">⌁</span><span>Нууцлал</span></a>
+    {% endif %}
+    <a class="logout nav-link" href="{{ url_for('logout') }}"><span class="nav-icon">↗</span><span>Гарах</span></a>
+  </nav>
+  {% endif %}
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Шөнийн горим" aria-pressed="false" title="Шөнийн горим">
+    <span id="theme-toggle-icon" aria-hidden="true">☾</span>
+  </button>
+  <main>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+<script>
+document.querySelectorAll('.app-nav .nav-link').forEach((link)=>{
+  if (window.location.pathname === link.getAttribute('href')) link.classList.add('active');
+});
+const themeToggle = document.getElementById("theme-toggle");
+const themeIcon = document.getElementById("theme-toggle-icon");
+const updateThemeToggle = () => {
+  const isDark = document.documentElement.dataset.theme === "dark";
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeIcon.textContent = isDark ? "☀" : "☾";
+};
+updateThemeToggle();
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("moodmate-theme", nextTheme);
+  document.documentElement.dataset.theme = nextTheme;
+  updateThemeToggle();
+});
+</script>
+</html>

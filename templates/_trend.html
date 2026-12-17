@@ -1,0 +1,12 @@
+{% if trend_7 %}
+<div class="trend-bars" aria-label="Сүүлийн 7 хоногийн нойрны чанар">
+  {% for log in trend_7 %}
+  <div class="trend-item">
+    <div class="trend-bar" style="height:{{ log.quality * 20 }}%"></div>
+    <small>{{ log.date[-5:] }}</small>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p>Сүүлийн 7 хоногт нойрны бүртгэл алга.</p>
+{% endif %}

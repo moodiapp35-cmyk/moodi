@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Мэдрэмжийн чат · MoodMate{% endblock %}
+{% block content %}
+<header class="chat-header">
+  <div class="chat-avatar">M</div>
+  <div>
+    <small>{% if student_view %}СЭТГЭЛ ЗҮЙЧТЭЙ ХОЛБОЛТ{% else %}СУРАГЧТАЙ ХОЛБОЛТ{% endif %}</small>
+    <h1>{% if student_view %}Сэтгэл зүйчтэй чат{% else %}Чат · {{ name }}{% endif %}</h1>
+  </div>
+</header>
+<p class="chat-note">Энэ чат яаралтай тусламжийн үйлчилгээ биш. Яаралтай аюул тулгарвал 108 руу залгаарай.</p>
+<section class="chat-window">
+  {% for row in messages.itertuples() %}
+  <article class="chat-message {% if row.sender_role == 'student' %}student-message{% else %}psychologist-message{% endif %}">
+    <strong>{{ row.sender_name }}</strong>
+    <p>{{ row.text }}</p>
+    <small>{{ row.created_at }}</small>
+  </article>
+  {% else %}
+  <p>Одоогоор зурвас алга.</p>
+  {% endfor %}
+</section>
+<form class="chat-form" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Зурвас
+    <textarea name="text" maxlength="1000" required></textarea>
+  </label>
+  <button type="submit">Илгээх</button>
+</form>
+{% endblock %}

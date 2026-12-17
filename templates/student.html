@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Өнөөдрийн мэдрэмж · MoodMate{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-mascot">{{ preview_mascot|safe }}</div>
+  <div><small>ӨНӨӨДРИЙН МЭДРЭМЖ</small><h1>Сайн уу, {{ name }}!</h1></div>
+  <div class="metric"><small>Бүртгэсэн өдөр</small><strong>{{ checkin_days }}</strong></div>
+</section>
+
+{% if confirmation %}
+<section class="confirmation">
+  <a class="back" href="{{ url_for('student') }}">← Буцах</a>
+  <h2>{{ confirmation.name }}</h2>
+  {% set g = confirmation.guidance %}
+  <div class="feeling-detail-grid">
+    <article><h3>Энэ мэдрэмж юу вэ?</h3><p>{{ g.what }}</p></article>
+    <article><h3>Бие махбодод ямар шинж тэмдэг илэрч болох вэ?</h3><p>{{ g.body }}</p></article>
+    <article><h3>Юунаас үүдэж болох вэ?</h3><p>{{ g.cause }}</p></article>
+    <article><h3>Одоо юу хийж болно?</h3><p>{{ g.action }}</p></article>
+  </div>
+  <p><strong>Зөвлөмж:</strong> {{ confirmation.advice }}</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="action" value="talk_request">
+    <button type="submit" class="talk-request">Ярилцах хүсэлт илгээх</button>
+  </form>
+</section>
+{% elif not selected_family %}
+<h2>Мэдрэмжийн бүлгээ сонгоорой</h2>
+<div class="family-grid">
+  {% for family in family_cards %}
+  <a class="family-card" href="{{ url_for('student', family=family.name) }}" style="background:{{ family.color }}22">
+    {{ family.mascot|safe }}
+    <strong>{{ family.name }}</strong>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<a class="back" href="{{ url_for('student') }}">← Бүлэгт буцах</a>
+<h2>{{ selected_family }}</h2>
+<div class="family-grid">
+  {% for feeling in feeling_cards %}
+  <form method="post" class="feeling-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="feeling" value="{{ feeling.name }}">
+    <button type="submit" class="feeling-card">
+    <div>{{ feeling.mascot|safe }}</div>
+    <strong>{{ feeling.name }}</strong>
+    </button>
+  </form>
+  {% endfor %}
+</div>
+{% endif %}
+<section class="week-mood">
+  <div>
+    <small>СҮҮЛИЙН 7 ХОНОГ</small>
+    <h2>Таны долоо хоногийн мэдрэмж</h2>
+  </div>
+  <div class="week-mood-grid">
+    {% for day in mood_week %}
+    <article>
+      <span>{{ day.weekday }}</span>
+      <strong>{{ day.date }}</strong>
+      <div>{{ day.mascot|safe }}</div>
+      <small>{{ day.feeling }}</small>
+      <em>{{ day.score }}/5</em>
+    </article>
+    {% else %}
+    <p>Энэ долоо хоногт мэдрэмж бүртгэгдээгүй байна.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

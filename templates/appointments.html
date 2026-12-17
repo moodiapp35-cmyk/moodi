@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% block title %}Зөвлөгөөний хуанли · MoodMate{% endblock %}
+{% block content %}
+<header class="consultation-header staff-header">
+  <div>
+    <small>СЭТГЭЛ ЗҮЙЧИЙН АЖЛЫН ХЭСЭГ</small>
+    <h1>Зөвлөгөөний цагийн хуваарь</h1>
+    <p>{{ school }} · Хүсэлт, уулзалт, ажиллах цагаа нэг дор удирдаарай.</p>
+  </div>
+</header>
+
+{% if notifications %}
+<section class="consultation-notifications" aria-label="Шинэ мэдэгдэл">
+  {% for notification in notifications %}
+  <p>● {{ notification.message }}</p>
+  {% endfor %}
+</section>
+{% endif %}
+
+<section class="metrics consultation-metrics" aria-label="Товч үзүүлэлт">
+  <div><small>Өнөөдрийн уулзалт</small><strong>{{ confirmed_today }}</strong></div>
+  <div><small>Хүлээгдэж буй хүсэлт</small><strong>{{ pending_count }}</strong></div>
+  <div><small>Энэ долоо хоногт</small><strong>{{ week_count }}</strong></div>
+</section>
+
+<section class="psych-consultation-layout">
+  <div class="psych-calendar-column">
+    <section class="consultation-card calendar-card">
+      <div class="section-heading">
+        <div><span class="step-kicker">ХУАНЛИ</span><h2>{{ calendar_title }}</h2></div>
+        <div class="calendar-switch" aria-label="Календарын харагдац">
+          {% for mode, label in [("day", "Өдөр"), ("week", "Долоо хоног"), ("month", "Сар")] %}
+          <a class="{% if view == mode %}is-active{% endif %}" href="{{ url_for('psychologist_appointments', view=mode, date=focus_date) }}">{{ label }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="calendar-toolbar">
+        <a class="calendar-arrow" aria-label="Өмнөх хугацаа" href="{{ url_for('psychologist_appointments', view=view, date=previous_date) }}">‹</a>
+        <strong>{{ calendar_title }}</strong>
+        <a class="calendar-arrow" aria-label="Дараагийн хугацаа" href="{{ url_for('psychologist_appointments', view=view, date=next_date) }}">›</a>
+      </div>
+      <div class="calendar-grid psych-calendar {% if view == 'month' %}month-view{% endif %} {% if view == 'day' %}day-view{% endif %}">
+        {% if view != "day" %}
+        {% for weekday in weekdays %}<div class="calendar-weekday">{{ weekday[:2] }}</div>{% endfor %}
+        {% endif %}
+        {% for day in calendar_days %}
+        <div class="calendar-day psych-calendar-day {{ day.state }}{% if day.selected %} selected{% endif %}{% if not day.in_month %} outside-month{% endif %}">
+          <a class="day-link" href="{{ url_for('psychologist_appointments', view=view, date=day.date) }}">
+            <span>{{ day.day_number }}</span>
+            <small>{% if day.free_count %}{{ day.free_count }} сул{% elif day.state == "full" %}Дүүрсэн{% else %}—{% endif %}</small>
+          </a>
+          {% for appointment in day.appointments %}
+          <a class="calendar-event status-{{ 'pending' if appointment.status == 'Хүлээгдэж буй' else 'confirmed' if appointment.status in ['Баталгаажсан', 'Дууссан'] else 'proposed' if appointment.status == 'Өөр цаг санал болгосон' else 'cancelled' }}"
+             href="{{ url_for('psychologist_appointments', view=view, date=day.date, appointment_id=appointment.id) }}">
+            {% if appointment.urgent %}<b>Яаралтай · </b>{% endif %}{{ appointment.scheduled_at[11:16] }} · {{ appointment.student_name }}
+          </a>
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+      <div class="calendar-legend">
+        <span><i class="legend-dot status-dot-pending"></i>Хүлээгдэж буй</span>
+        <span><i class="legend-dot status-dot-confirmed"></i>Баталгаажсан</span>
+        <span><i class="legend-dot status-dot-proposed"></i>Өөр цаг санал болгосон</span>
+        <span><i class="legend-dot status-dot-cancelled"></i>Цуцлагдсан</span>
+      </div>
+      {% if busy_blocks %}
+      <details class="busy-list">
+        <summary>Энэ хугацааны завгүй цаг · {{ busy_blocks|length }}</summary>
+        {% for block in busy_blocks %}
+        <div class="busy-row">
+          <span>{{ block.start_at.replace("T", " ") }} – {{ block.end_at[11:16] }}{% if block.label %} · {{ block.label }}{% endif %}</span>
+          <form method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="action" value="delete_busy">
+            <input type="hidden" name="block_id" value="{{ block.id }}">
+            <button type="submit" class="subtle-danger">Устгах</button>
+          </form>
+        </div>
+        {% endfor %}
+      </details>
+      {% endif %}
+    </section>
+  </div>
+
+  <aside class="consultation-card new-requests-card">
+    <div class="section-heading">
+      <div><span class="step-kicker">ХҮСЭЛТҮҮД</span><h2>Шинэ хүсэлт</h2></div>
+      <span class="request-count">{{ requests|length }}</span>
+    </div>
+    <div class="staff-request-list">
+      {% for item in requests %}
+      <a class="staff-request{% if item.urgent %} request-urgent{% endif %}{% if detail and detail.id == item.id %} selected{% endif %}"
+         href="{{ url_for('psychologist_appointments', view=view, date=item.scheduled_at[:10], appointment_id=item.id) }}">
+        <span class="request-date">{{ item.scheduled_at.replace("T", " ") }}</span>
+        {% if item.urgent %}<strong class="priority-label">Ойрын хугацаанд хариу хүссэн</strong>{% endif %}
+        <strong>{{ item.name }}{% if item.class_name %} · {{ item.class_name }}{% endif %}</strong>
+        <small>{{ item.topic }} · {{ item.status }}</small>
+      </a>
+      {% else %}
+      <p class="empty-note">Шинэ хүсэлт алга байна.</p>
+      {% endfor %}
+    </div>
+  </aside>
+</section>
+
+{% if detail %}
+<section class="consultation-card appointment-detail" id="appointment-detail">
+  <div class="section-heading">
+    <div><span class="step-kicker">ХҮСЭЛТИЙН ДЭЛГЭРЭНГҮЙ</span><h2>{{ student_detail.name }}</h2></div>
+    <span class="status-pill status-{{ 'pending' if detail.status == 'Хүлээгдэж буй' else 'confirmed' if detail.status in ['Баталгаажсан', 'Дууссан'] else 'proposed' if detail.status == 'Өөр цаг санал болгосон' else 'cancelled' }}">{{ detail.status }}</span>
+  </div>
+  <div class="appointment-detail-grid">
+    <article><small>Анги</small><strong>{{ student_detail.grade }} · {{ student_detail.class_name }}{% if student_detail.group_name %} · {{ student_detail.group_name }}{% endif %}</strong></article>
+    <article><small>Уулзах цаг</small><strong>{{ detail.scheduled_at.replace("T", " ") }}</strong></article>
+    <article><small>Ярилцах сэдэв</small><strong>{{ detail.topic }}</strong></article>
+    <article><small>Ойрын хугацаанд хариу хүссэн эсэх</small><strong>{{ "Тийм" if detail.urgent else "Үгүй" }}</strong></article>
+  </div>
+  <div class="appointment-note">
+    <h3>Сурагчийн тайлбар</h3>
+    <p>{{ detail.note if detail.note else "Тайлбар бичээгүй." }}</p>
+    {% if detail.cancel_reason %}<p class="cancel-reason"><strong>Цуцалсан шалтгаан:</strong> {{ detail.cancel_reason }}</p>{% endif %}
+  </div>
+  <div class="trusted-contact staff-contact">
+    <h3>Яаралтай үед холбоо барих хүн</h3>
+    {% if emergency_contact %}
+    <p>{{ emergency_contact.name }} · <a href="tel:{{ emergency_contact.phone }}">{{ emergency_contact.phone }}</a></p>
+    {% else %}
+    <p>Сурагч холбоо барих хүнээ хараахан бүртгээгүй байна.</p>
+    {% endif %}
+    <p><strong>Хүүхдийн тусламжийн утас: <a href="tel:108">108</a></strong></p>
+  </div>
+
+  <section class="previous-meetings">
+    <h3>Өмнөх уулзалтууд</h3>
+    {% for meeting in previous_meetings %}
+    <p>{{ meeting.scheduled_at.replace("T", " ") }} · {{ meeting.topic }} · {{ meeting.status }}</p>
+    {% else %}
+    <p>Өмнөх уулзалтын бүртгэл алга.</p>
+    {% endfor %}
+  </section>
+
+  {% if detail.status in ["Хүлээгдэж буй", "Өөр цаг санал болгосон"] %}
+  <div class="request-actions">
+    {% if detail.status == "Хүлээгдэж буй" %}
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="action" value="confirm">
+      <input type="hidden" name="appointment_id" value="{{ detail.id }}">
+      <button type="submit">Цаг баталгаажуулах</button>
+    </form>
+    <form method="post" class="propose-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="action" value="propose">
+      <input type="hidden" name="appointment_id" value="{{ detail.id }}">
+      <label>Өөр сул цаг санал болгох
+        <input type="datetime-local" name="scheduled_at" required>
+      </label>
+      <button type="submit" class="secondary-button">Цаг санал болгох</button>
+    </form>
+    {% endif %}
+    <form method="post" class="reject-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="action" value="reject">
+      <input type="hidden" name="appointment_id" value="{{ detail.id }}">
+      <label>Татгалзах шалтгаан
+        <textarea name="reason" maxlength="500" required></textarea>
+      </label>
+      <button type="submit" class="subtle-danger">Хүсэлтээс татгалзах</button>
+    </form>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="psych-schedule-layout">
+  <section class="consultation-card work-hours-card">
+    <span class="step-kicker">ХУВААРЬ</span>
+    <h2>Ажиллах цагаа тохируулах</h2>
+    <p>Цаг тохируулаагүй өдөр сурагчдад сул цаг харагдахгүй. Уулзалт бүр 60 минут байна.</p>
+    <form method="post" class="work-hours-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="action" value="save_hours">
+      {% for day in working_hours %}
+      <div class="work-hour-row">
+        <strong>{{ day.day }}</strong>
+        <label><span>Эхлэх</span><input type="time" name="start_{{ day.weekday }}" value="{{ day.start_time }}"></label>
+        <label><span>Дуусах</span><input type="time" name="end_{{ day.weekday }}" value="{{ day.end_time }}"></label>
+      </div>
+      {% endfor %}
+      <button type="submit">Хуваарь хадгалах</button>
+    </form>
+  </section>
+  <section class="consultation-card busy-hours-card">
+    <span class="step-kicker">ЗАВГҮЙ ЦАГ</span>
+    <h2>Завгүй цагаа тэмдэглэх</h2>
+    <p>Хурал, чөлөө зэрэгт цаг нэмж болно. Захиалгатай цагтай давхцахгүй.</p>
+    <form method="post" class="busy-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="action" value="add_busy">
+      <label>Эхлэх<input type="datetime-local" name="start_at" required></label>
+      <label>Дуусах<input type="datetime-local" name="end_at" required></label>
+      <label>Тайлбар <span>(заавал биш)</span><input name="label" maxlength="100"></label>
+      <button type="submit">Завгүй цаг нэмэх</button>
+    </form>
+  </section>
+</section>
+{% endblock %}

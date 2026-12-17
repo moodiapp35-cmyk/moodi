@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Эцэг эхийн мэдээлэл · MoodMate{% endblock %}
+{% block content %}
+<h1>Эцэг эхийн хандалт</h1>
+<section class="history-section">
+  <h2>{{ name }} · Зөвшөөрлийн хүрээнд харах мэдээлэл</h2>
+  {% if average is not none %}
+  <p>Сэтгэл санааны дундаж үнэлгээ: <strong>{{ average }}/5</strong></p>
+  {% else %}
+  <p>Одоохондоо сэтгэл санааны үнэлгээний бүртгэл алга.</p>
+  {% endif %}
+  <p>Зөвшөөрөлгүйгээр чат, ярианы бүрэн агуулгыг харах эрхгүй.</p>
+</section>
+<section class="safety-alert">
+  <p>Яаралтай үед 108 руу залгаж, итгэдэг насанд хүрсэн хүнтэй холбогдоорой.</p>
+</section>
+{% endblock %}

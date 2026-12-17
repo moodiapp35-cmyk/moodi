@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Администраторын нэвтрэлт · MoodMate{% endblock %}
+{% block content %}
+<section class="login-card admin-login-card">
+  <div class="login-mascot">{{ admin_mascot|safe }}</div>
+ <span class="admin-login-kicker">НУУЦЛАЛ, ХЯНАЛТ</span>
+  <h1>Администратороор нэвтрэх</h1>
+  <p>Сэтгэл зүйчийн бүртгэл, эрх болон хариуцлагыг удирдах нэвтрэлт.</p>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Администраторын нэр
+      <input name="username" autocomplete="username" required>
+    </label>
+    <label>Нууц үг
+      <input name="password" type="password" autocomplete="current-password" required>
+    </label>
+    <button type="submit">Нэвтрэх</button>
+  </form>
+</section>
+{% endblock %}

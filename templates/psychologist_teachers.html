@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Багшийн бүртгэл · MoodMate{% endblock %}
+{% block content %}
+<header class="journal-header">
+  <div>
+    <small>СЭТГЭЛ ЗҮЙЧИЙН УДИРДЛАГА</small>
+    <h1>Багшийн бүртгэл</h1>
+  </div>
+  <span>{{ school }} · зөвхөн энэ сургуулийн багш нар</span>
+</header>
+
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<section class="admin-form-card">
+  <h2>Шинэ багш нэмэх</h2>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="action" value="create">
+    <label>Нэвтрэх нэр
+      <input name="username" required maxlength="80" autocomplete="username">
+    </label>
+    <label>Түр нууц үг
+      <input name="password" type="password" minlength="8" required autocomplete="new-password">
+    </label>
+    <label>Овог
+      <input name="surname" required autocomplete="family-name">
+    </label>
+    <label>Нэр
+      <input name="name" required autocomplete="given-name">
+    </label>
+    <label>И-мэйл
+      <input name="email" type="email" required autocomplete="email">
+    </label>
+    <button type="submit">Багш нэмэх</button>
+  </form>
+</section>
+
+<section class="history-section">
+  <h2>Бүртгэлтэй багш нар</h2>
+  {% for row in teachers.itertuples() %}
+  <form method="post" class="admin-user-row">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="action" value="update">
+    <input type="hidden" name="user_id" value="{{ row.user_id }}">
+    <strong>{{ row.username }}</strong>
+    <input name="name" value="{{ row.name or '' }}" placeholder="Нэр" aria-label="Нэр" required>
+    <input name="surname" value="{{ row.surname or '' }}" placeholder="Овог" aria-label="Овог" required>
+    <input name="email" type="email" value="{{ row.email or '' }}" placeholder="И-мэйл" aria-label="И-мэйл" required>
+    <select name="status" aria-label="Бүртгэлийн төлөв">
+      <option value="active" {% if row.status == 'active' %}selected{% endif %}>Идэвхтэй</option>
+      <option value="inactive" {% if row.status == 'inactive' %}selected{% endif %}>Идэвхгүй</option>
+    </select>
+    <input name="password" type="password" minlength="8" placeholder="Шинэ нууц үг (заавал биш)" aria-label="Шинэ нууц үг" autocomplete="new-password">
+    <button type="submit">Хадгалах</button>
+  </form>
+  {% else %}
+  <p>Одоогоор багшийн бүртгэл алга.</p>
+  {% endfor %}
+</section>
+{% endblock %}

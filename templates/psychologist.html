@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Сэтгэл зүйчийн самбар · MoodMate{% endblock %}
+{% block content %}
+<section class="admin-hero">
+  <div><small>СЭТГЭЛИЙН АЖИГЛАЛТ</small><h1>Сэтгэл зүйчийн самбар</h1><p>{{ school }} · зөвхөн энэ сургуулийн туршилтын өгөгдөл</p></div>
+  <div class="admin-mascot">{{ mascot|safe }}</div>
+</section>
+<form class="filters" method="get" action="{{ url_for('psychologist') }}">
+  <label>Түвшин
+    <select name="level">
+      {% for name in ["Сургуулиар","Ангиар","Бүлгээр","Сурагч тус бүрээр"] %}
+      <option {% if level == name %}selected{% endif %}>{{ name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  {% if level in ["Ангиар","Бүлгээр","Сурагч тус бүрээр"] %}
+  <label>Анги
+    <select name="class">
+      {% for item in classes %}<option {% if selected_class == item %}selected{% endif %}>{{ item }}</option>{% endfor %}
+    </select>
+  </label>
+  {% endif %}
+  {% if level in ["Бүлгээр","Сурагч тус бүрээр"] %}
+  <label>Бүлэг
+    <select name="group">
+      {% for item in groups %}<option {% if selected_group == item %}selected{% endif %}>{{ item }}</option>{% endfor %}
+    </select>
+  </label>
+  {% endif %}
+  {% if level == "Сурагч тус бүрээр" %}
+  <label>Сурагч
+    <select name="student_id">
+      {% for row in students.itertuples() %}<option value="{{ row.student_id }}" {% if selected_id == row.student_id %}selected{% endif %}>{{ row.name }}</option>{% endfor %}
+    </select>
+  </label>
+  {% endif %}
+  <label>Огноо
+    <input type="date" name="date" value="{{ selected_date or '' }}">
+  </label>
+  <button type="submit">Шүүлтүүр хэрэглэх</button>
+</form>
+<section class="admin-actions" aria-labelledby="psychologist-actions-title">
+  <h2 id="psychologist-actions-title">Шуурхай үйлдэл</h2>
+  <div class="admin-action-grid">
+    <a class="action-link" href="{{ url_for('psychologist_export') }}">Тайлан татах</a>
+    <a class="action-link" href="{{ url_for('psychologist_appointments') }}">Хүсэлтүүд</a>
+    <a class="action-link" href="{{ url_for('psychologist_content') }}">Агуулга удирдах</a>
+    <a class="action-link" href="{{ url_for('psychologist_teachers') }}">Багшийн бүртгэл</a>
+  </div>
+</section>
+<section class="attention-section">
+  <h2>Өнөөдрийн анхаарах сурагчид</h2>
+  {% if attention %}
+  <div class="attention-list">
+    {% for row in attention %}
+    <article>
+      <strong>{{ row.name }}</strong>
+      <span>{{ row.level }}</span>
+      <small>{{ row.reason }}</small>
+      <a href="{{ url_for('psychologist_chat', student_id=row.student_id) }}">Чат</a>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>Одоогоор анхаарах шаардлагатай дохио алга.</p>
+  {% endif %}
+</section>
+<section class="attention-section">
+  <h2>Тодорхой эрсдэлийн дохио</h2>
+  {% if risk_signals %}
+  <div class="attention-list">
+    {% for signal in risk_signals %}
+    <article>
+      <strong>Сурагчийн дугаар {{ signal.student_id }}</strong>
+      <span>{{ signal.severity }}</span>
+      <small>{{ signal.type }} — {{ signal.detail }}</small>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>Тодорхой эрсдэлийн дохио илэрсэнгүй.</p>
+  {% endif %}
+  <p class="chat-note">Эдгээр дохио нь онош биш. Эцсийн дүгнэлтийг сэтгэл зүйч гаргана.</p>
+</section>
+<div class="metrics">
+  <div><small>Улаан</small><strong>{{ results|selectattr("level","equalto","Улаан")|list|length }}</strong></div>
+  <div><small>Шар</small><strong>{{ results|selectattr("level","equalto","Шар")|list|length }}</strong></div>
+  <div><small>Ярилцах хүсэлт</small><strong>{{ results|sum(attribute="wants_talk") }}</strong></div>
+  <div><small>Сэтгэл санааны дундаж</small><strong>{% if mean_mood is not none %}{{ "%.1f"|format(mean_mood) }}{% else %}—{% endif %}</strong></div>
+  <div><small>7 хоногийн нойрны дундаж</small><strong>{% if average_sleep is not none %}{{ average_sleep }}/5{% else %}—{% endif %}</strong></div>
+  <div><small>Бүртгэлтэй өдрийн эзлэх хувь</small><strong>{{ "%.0f"|format(completion * 100) }}%</strong></div>
+</div>
+<section class="feeling-distribution">
+  <h2>Мэдрэмжийн бүлгүүд</h2>
+  {% for family, count in feeling_counts %}
+  <div class="distribution-row">
+    <span>{{ family }}</span>
+    <div class="distribution-track"><div style="width:{{ (count / max_feeling_count * 100) if max_feeling_count else 0 }}%"></div></div>
+    <strong>{{ count }}</strong>
+  </div>
+  {% endfor %}
+</section>
+<section class="pending-section">
+  <h2>Хариу хүлээж буй зөвлөгөөний хүсэлт</h2>
+  {% if pending_requests %}
+  <ul>
+    {% for request in pending_requests %}
+    <li>Сурагчийн дугаар {{ request.student_id }} · {{ request.scheduled_at }}</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>Хүлээгдэж буй хүсэлт алга.</p>
+  {% endif %}
+</section>
+<table>
+  <thead><tr><th>Сурагч</th><th>Анги</th><th>Бүлэг</th><th>Түвшин</th><th>Шалтгаан</th></tr></thead>
+  <tbody>
+  {% for row in results %}
+  <tr><td>{{ row.name }}</td><td>{{ row.class }}</td><td>{{ row.group }}</td><td>{{ row.level }}</td><td>{{ row.reason }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<form method="post" action="{{ url_for('psychologist_reset') }}" onsubmit="return confirm('Туршилтын бүртгэлийг устгах уу?')">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <button class="danger" type="submit">Туршилтын бүртгэлийг устгах</button>
+</form>
+{% endblock %}

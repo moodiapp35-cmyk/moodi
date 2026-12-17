@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Шинэ бүртгэл · MoodMate{% endblock %}
+{% block content %}
+<section class="register-page">
+  <div class="register-intro">
+    <div class="register-mascot">{{ login_mascot|safe if login_mascot else '' }}</div>
+    <span>MOODMATE-Д БҮРТГҮҮЛЭХ</span>
+    <h1>Бүртгэл үүсгээд MoodMate-аа ашиглаж эхлээрэй</h1>
+    <p>MoodMate нь сэтгэл зүйн боловсрол олгож, шаардлагатай үед сэтгэл зүйчтэй холбогдоход тусална. Хувийн мэдээллийг зөвхөн хандах эрхтэй хүмүүс харах боломжтой.</p>
+  </div>
+  <form class="register-form" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <div class="register-grid">
+      <label>Сургуулийн нэр
+        <input name="school" required placeholder="Жишээ: Сургуулийн №1">
+      </label>
+      <label>Анги
+        <input name="class_name" required placeholder="Жишээ: 7А">
+      </label>
+      <label>Бүлэг
+        <input name="group_name" required placeholder="Жишээ: A">
+      </label>
+      <label>Овог
+        <input name="surname" required autocomplete="family-name" placeholder="Овог">
+      </label>
+      <label>Нэр
+        <input name="name" required autocomplete="given-name" placeholder="Нэр">
+      </label>
+      <label>И-мэйл
+        <input name="email" type="email" required autocomplete="email" placeholder="name@example.com">
+      </label>
+      <label>Нууц үг
+        <input name="password" type="password" minlength="8" required autocomplete="new-password" placeholder="Дор хаяж 8 тэмдэгт">
+      </label>
+      <label>Нууц үг давтах
+        <input name="confirm_password" type="password" minlength="8" required autocomplete="new-password">
+      </label>
+    </div>
+    <label class="consent">
+      <input type="checkbox" required>
+      <span>Миний мэдээллийг сэтгэл зүйн боловсрол олгох, эрсдэлийн дохиог илрүүлэх зорилгоор ашиглах бөгөөд зөвшөөрөлгүйгээр гуравдагч этгээдэд дамжуулахгүй гэдгийг ойлгосон.</span>
+    </label>
+    <button type="submit">Бүртгэл үүсгэх</button>
+    <a class="back" href="{{ url_for('login') }}">Нэвтрэх хуудас руу буцах</a>
+  </form>
+</section>
+{% endblock %}

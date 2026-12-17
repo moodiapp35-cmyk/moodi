@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Багшийн нэгтгэсэн дүн · MoodMate{% endblock %}
+{% block content %}
+<h1>Ангийн хяналтын самбар</h1>
+<p>{{ school }} · {{ aggregate.iloc[0].class_name }} · Зөвхөн энэ ангийн нэргүй нэгтгэсэн дүн</p>
+<div class="metrics">
+  {% for row in aggregate.itertuples() %}
+  <div><small>Сурагчдын тоо</small><strong>{{ row.student_count }}</strong></div>
+  <div><small>Сэтгэл санааны дундаж үнэлгээ</small><strong>{% if row.mean_mood is not none %}{{ row.mean_mood }}{% else %}—{% endif %}</strong></div>
+  <div><small>Нийт сэтгэл санааны бүртгэл</small><strong>{{ row.checkin_count }}</strong></div>
+  {% endfor %}
+</div>
+<div class="admin-actions">
+  <a class="action-link" href="{{ url_for('teacher_advice') }}">Сэтгэл зүйчийн зөвлөгөө ба цаг авах</a>
+</div>
+<section class="history-section">
+  <p>Багш өөрийн ангийн сурагч бүрийн хувийн мэдээллийг харахгүй, зөвхөн нэгтгэсэн дүнг харна.</p>
+</section>
+{% endblock %}

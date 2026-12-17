@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Миний түүх · MoodMate{% endblock %}
+{% block content %}
+<h1>Миний түүх</h1>
+<section class="history-section">
+  <h2>Мэдрэмжийн бүртгэл</h2>
+  {% if mood_rows %}
+  <div class="history-list">
+    {% for row in mood_rows %}
+    <article><strong>{{ row.date }}</strong><span>{{ row.feeling or "Мэдрэмж бүртгэгдсэн" }}</span><span>Сэтгэл санааны үнэлгээ {{ row.mood }}/5</span></article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>Одоохондоо мэдрэмжийн бүртгэл алга.</p>
+  {% endif %}
+</section>
+<section class="history-section">
+  <h2>Сүүлийн 30 хоногийн нойр</h2>
+  {% if sleep_30 %}
+  <div class="history-list">
+    {% for log in sleep_30 %}
+    <article><strong>{{ log.date }}</strong><span>{{ log.bedtime }}–{{ log.wake_time }}</span><span>Чанар {{ log.quality }}/5</span></article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>Одоохондоо нойрны бүртгэл алга.</p>
+  {% endif %}
+</section>
+{% endblock %}

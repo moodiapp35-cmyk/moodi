@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Агуулгын удирдлага · MoodMate{% endblock %}
+{% block content %}
+<h1>Зөвлөмж, нийтлэл, дасгал, тест</h1>
+<section class="admin-form-card">
+  <h2>Шинэ агуулга</h2>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Гарчиг
+      <input name="title" maxlength="200" required>
+    </label>
+    <label>Төрөл
+      <select name="category">
+        <option>Зөвлөгөө</option>
+        <option>Нийтлэл</option>
+        <option>Дасгал</option>
+        <option>Тест</option>
+      </select>
+    </label>
+    <label>Төлөв
+      <select name="status">
+        <option>Ноорог</option>
+        <option>Нийтэлсэн</option>
+      </select>
+    </label>
+    <label>Агуулга
+      <textarea name="body" maxlength="5000" required></textarea>
+    </label>
+    <button type="submit">Хадгалах</button>
+  </form>
+</section>
+<section class="history-section">
+  <h2>Агуулгын жагсаалт</h2>
+  {% for row in contents.itertuples() %}
+  <form method="post" class="content-row">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="action" value="update">
+    <input type="hidden" name="content_id" value="{{ row.id }}">
+    <input name="title" value="{{ row.title }}" maxlength="200" required>
+    <select name="category">
+      {% for category in ["Зөвлөгөө","Нийтлэл","Дасгал","Тест"] %}
+      <option {% if row.category == category %}selected{% endif %}>{{ category }}</option>
+      {% endfor %}
+    </select>
+    <select name="status">
+      {% for status in ["Ноорог","Нийтэлсэн"] %}
+      <option {% if row.status == status %}selected{% endif %}>{{ status }}</option>
+      {% endfor %}
+    </select>
+    <textarea name="body" maxlength="5000" required>{{ row.body }}</textarea>
+    <button type="submit">Шинэчлэх</button>
+  </form>
+  {% else %}
+  <p>Агуулга алга.</p>
+  {% endfor %}
+</section>
+{% endblock %}

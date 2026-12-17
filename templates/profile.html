@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Муудигаа тохируулах · MoodMate{% endblock %}
+{% block content %}
+<section class="profile-page">
+  <div>
+    <small>МИНИЙ ПРОФАЙЛ</small>
+    <h1>{{ name }} · Мууди</h1>
+  </div>
+  <div class="profile-layout">
+    <div class="avatar-preview" id="avatar-preview">{{ preview_mascot|safe }}</div>
+    <form method="post" class="avatar-form" id="avatar-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <fieldset>
+        <legend>Муудигийнхаа өнгийг сонгоорой</legend>
+        <div class="color-grid">
+          {% for color in avatar_colors %}
+          <label class="color-option">
+            <input type="radio" name="color" value="{{ color.id }}" {% if color.id == avatar_config.color %}checked{% endif %}>
+            <span style="--swatch:{{ color.hex }}">{{ color.name }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Чимэглэл сонгох</legend>
+        <div class="accessory-grid">
+          {% for item in accessory_catalog %}
+          <label class="accessory-option">
+            <input type="checkbox" name="accessory" value="{{ item.id }}" {% if item.id in avatar_config['items']|map(attribute='id')|list %}checked{% endif %}>
+            <span>{{ item.name }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <button type="submit">Муудигаа хадгалах</button>
+    </form>
+  </div>
+</section>
+<script>
+const form = document.getElementById('avatar-form');
+const preview = document.getElementById('avatar-preview');
+
+async function updatePreview() {
+  const color = form.querySelector('input[name="color"]:checked')?.value || 'sunny';
+  const accessories = [...form.querySelectorAll('input[name="accessory"]:checked')].map((item) => item.value).slice(0, 1);
+  const response = await fetch('{{ url_for("profile_preview") }}', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.content || '',
+    },
+    body: JSON.stringify({color, accessories}),
+  });
+  if (response.ok) {
+    const data = await response.json();
+    preview.innerHTML = data.html;
+  }
+}
+
+form.querySelectorAll('input').forEach((input) => {
+  input.addEventListener('change', () => {
+    if (input.name === 'accessory' && input.checked) {
+      form.querySelectorAll('input[name="accessory"]:checked').forEach((item) => {
+        if (item !== input) item.checked = false;
+      });
+    }
+    updatePreview();
+  });
+});
+</script>
+{% endblock %}

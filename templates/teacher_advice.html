@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Сэтгэл зүйчийн зөвлөмж · MoodMate{% endblock %}
+{% block content %}
+<header class="journal-header">
+  <div><small>{{ school }} · {{ assigned_class or "Бүх анги" }}</small><h1>Сэтгэл зүйчийн зөвлөмж</h1></div>
+  <span>Ангийн зөвлөмж болон цагийн хүсэлт</span>
+</header>
+<section class="history-section">
+  <h2>Нийтлэгдсэн зөвлөмж, агуулга</h2>
+  {% if published_content %}
+  <div class="landing-card-grid">
+    {% for row in published_content %}
+    <article class="landing-content-card">
+      <span>{{ row.category }}</span>
+      <h3>{{ row.title }}</h3>
+      <p>{{ row.body }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>Одоогоор сэтгэл зүйчийн зөвлөмж нийтлэгдээгүй байна.</p>
+  {% endif %}
+</section>
+<section class="advice-booking">
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Сурагч
+      <select name="student_id" required>
+        {% for row in students.itertuples() %}
+        <option value="{{ row.student_id }}">{{ row.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Цагийн хүсэлт
+      <input type="datetime-local" name="scheduled_at" required>
+    </label>
+    <button type="submit">Зөвлөгөө авах хүсэлт илгээх</button>
+  </form>
+</section>
+<section class="history-section">
+  <h2>Ангийн цагийн хүсэлтүүд</h2>
+  {% for row in appointments.itertuples() %}
+  <article>  <strong>Сурагч {{ row.student_id }}</strong><span>{{ row.scheduled_at }}</span><span>{{ row.status }}</span></article>
+  {% else %}
+  <p>Цагийн хүсэлт алга.</p>
+  {% endfor %}
+</section>
+{% endblock %}

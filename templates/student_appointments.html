@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+{% block title %}Зөвлөгөөний цаг · MoodMate{% endblock %}
+{% block content %}
+<header class="consultation-header">
+  <div>
+    <small>ЧАМД ЗОРИУЛСАН ДЭМЖЛЭГ</small>
+    <h1>Сэтгэл зүйчтэй уулзах цаг</h1>
+    <p>Өөрт тохирох сул цагийг сонгоод хүсэлтээ илгээгээрэй. Тайлбар бичих албагүй.</p>
+  </div>
+</header>
+
+{% if notifications %}
+<section class="consultation-notifications" aria-label="Шинэ мэдэгдэл">
+  {% for notification in notifications %}
+  <p>● {{ notification.message }}</p>
+  {% endfor %}
+</section>
+{% endif %}
+{% if success %}
+<div class="booking-success">
+  {{ calendar_mascot|safe }}
+  <p><strong>Хүсэлт илгээгдлээ.</strong> Сэтгэл зүйч хариу өгөхөд танд мэдэгдэнэ.</p>
+</div>
+{% endif %}
+
+<section class="emergency-help" aria-labelledby="emergency-title">
+  <div class="emergency-copy">
+    <span class="emergency-icon" aria-hidden="true">!</span>
+    <div>
+      <h2 id="emergency-title">Яаралтай тусламж хэрэгтэй юу?</h2>
+      <p>Аюул тулгарсан эсвэл өөрийгөө хамгаалж чадахгүй байвал цаг захиалахыг бүү хүлээгээрэй.</p>
+      <a class="emergency-button" href="tel:108">108 руу залгах</a>
+    </div>
+  </div>
+  <div class="trusted-contact">
+    <h3>Итгэдэг насанд хүрсэн хүн</h3>
+    {% if emergency_contact %}
+    <p><strong>{{ emergency_contact.name }}</strong><br><a href="tel:{{ emergency_contact.phone }}">{{ emergency_contact.phone }}</a></p>
+    {% else %}
+    <p>Холбоо барих хүний мэдээллийг зөвхөн та болон сургуулийнхаа сэтгэл зүйч харна.</p>
+    {% endif %}
+    <details>
+      <summary>{% if emergency_contact %}Мэдээллээ шинэчлэх{% else %}Холбоо барих хүн нэмэх{% endif %}</summary>
+      <form method="post" class="trusted-contact-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="action" value="save_contact">
+        <label>Нэр
+          <input name="contact_name" maxlength="80" required value="{{ emergency_contact.name if emergency_contact else '' }}">
+        </label>
+        <label>Утасны дугаар
+          <input name="contact_phone" type="tel" maxlength="24" required value="{{ emergency_contact.phone if emergency_contact else '' }}">
+        </label>
+        <button type="submit">Хадгалах</button>
+      </form>
+    </details>
+  </div>
+</section>
+
+<section class="consultation-layout">
+  <div class="consultation-main">
+    <section class="consultation-card booking-card">
+      <div class="section-heading">
+        <div>
+          <span class="step-kicker">1 · ӨДӨР, ЦАГ</span>
+          <h2>{% if change_target %}Захиалгын цагаа өөрчлөх{% else %}Сул цаг сонгох{% endif %}</h2>
+        </div>
+        <div class="calendar-switch" aria-label="Календарын харагдац">
+          <a class="{% if view == 'week' %}is-active{% endif %}" href="{{ url_for('student_appointments', view='week', date=focus_date, change_id=change_target.id if change_target else None) }}">Долоо хоног</a>
+          <a class="{% if view == 'month' %}is-active{% endif %}" href="{{ url_for('student_appointments', view='month', date=focus_date, change_id=change_target.id if change_target else None) }}">Сар</a>
+        </div>
+      </div>
+
+      <div class="calendar-toolbar">
+        <a class="calendar-arrow" aria-label="Өмнөх хугацаа" href="{{ url_for('student_appointments', view=view, date=previous_date, change_id=change_target.id if change_target else None) }}">‹</a>
+        <strong>{{ calendar_title }}</strong>
+        <a class="calendar-arrow" aria-label="Дараагийн хугацаа" href="{{ url_for('student_appointments', view=view, date=next_date, change_id=change_target.id if change_target else None) }}">›</a>
+      </div>
+      <div class="calendar-grid student-calendar {% if view == 'month' %}month-view{% endif %}">
+        {% for weekday in weekdays %}
+        <div class="calendar-weekday">{{ weekday[:2] }}</div>
+        {% endfor %}
+        {% for day in calendar_days %}
+        <a class="calendar-day {{ day.state }}{% if day.selected %} selected{% endif %}{% if not day.in_month %} outside-month{% endif %}"
+           href="{{ url_for('student_appointments', view=view, date=day.date, change_id=change_target.id if change_target else None) }}"
+           aria-label="{{ day.date }}: {% if day.state == 'free' %}{{ day.free_count }} сул цаг{% elif day.state == 'full' %}сул цаггүй{% else %}ажлын цаггүй{% endif %}">
+          <span>{{ day.day_number }}</span>
+          {% if day.state == "free" %}<small>{{ day.free_count }} сул</small>
+          {% elif day.state == "full" %}<small>Дүүрсэн</small>
+          {% else %}<small>—</small>{% endif %}
+        </a>
+        {% endfor %}
+      </div>
+      <div class="calendar-legend">
+        <span><i class="legend-dot free-dot"></i>Сул цагтай</span>
+        <span><i class="legend-dot full-dot"></i>Дүүрсэн</span>
+      </div>
+
+      <div class="slot-picker">
+        <h3>{{ focus_date }} · боломжтой цаг</h3>
+        {% if selected_day.configured and selected_day.slots %}
+        <div class="slot-grid" aria-label="Сул цаг сонгох">
+          {% for slot in selected_day.slots %}
+          <button type="button" class="slot-button" data-slot="{{ slot }}">{{ slot[11:16] }}</button>
+          {% endfor %}
+        </div>
+        {% elif not selected_day.configured %}
+        <p class="empty-note">Сэтгэл зүйчийн ажиллах цаг хараахан тохируулагдаагүй байна. Дараа дахин шалгаарай.</p>
+        {% else %}
+        <p class="empty-note">Энэ өдөр сул цаг алга байна. Өөр өдөр сонгоорой.</p>
+        {% endif %}
+      </div>
+
+      <form id="booking-form" method="post" class="booking-steps">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="action" value="{% if change_target %}change_time{% else %}book{% endif %}">
+        {% if change_target %}<input type="hidden" name="appointment_id" value="{{ change_target.id }}">{% endif %}
+        <input type="hidden" id="selected-slot" name="selected_at" value="">
+        <p id="chosen-time" class="chosen-time" aria-live="polite"></p>
+
+        <section id="booking-topic-step" class="booking-step" hidden>
+          <span class="step-kicker">2 · СЭДЭВ</span>
+          <h3>Юуны талаар ярилцмаар байна вэ?</h3>
+          {% if change_target %}
+          <p>Сэдэв, тайлбар хэвээр үлдэнэ.</p>
+          {% else %}
+          <fieldset class="topic-options">
+            <legend>Нэгийг сонгоорой</legend>
+            {% for topic in topics %}
+            <label><input type="radio" name="topic" value="{{ topic }}" {% if loop.last %}checked{% endif %}>{{ topic }}</label>
+            {% endfor %}
+          </fieldset>
+          <label class="note-label">Нэмэлт тайлбар <span>(заавал биш)</span>
+            <textarea name="note" maxlength="1000" rows="3" placeholder="Хэрэв хүсвэл товч бичээрэй"></textarea>
+          </label>
+          <label class="priority-option">
+            <input type="checkbox" name="urgent" value="1">
+            <span><strong>Ойрын хугацаанд хариу авах хэрэгтэй</strong><small>Энэ нь яаралтай тусламжийг орлохгүй. Аюул тулгарвал 108 руу залгаарай.</small></span>
+          </label>
+          {% endif %}
+          <button type="button" id="continue-booking">Үргэлжлүүлэх</button>
+        </section>
+
+        <section id="booking-confirm-step" class="booking-step" hidden>
+          <span class="step-kicker">3 · ХҮСЭЛТЭЭ ШАЛГАХ</span>
+          <h3>Цагийн хүсэлт илгээхэд бэлэн үү?</h3>
+          <p id="booking-summary"></p>
+          <div class="step-actions">
+            <button type="button" class="secondary-button" id="back-to-topic">Буцах</button>
+            <button type="submit">{% if change_target %}Шинэ цаг хүсэх{% else %}Хүсэлт илгээх{% endif %}</button>
+          </div>
+        </section>
+      </form>
+
+      <noscript>
+        <form method="post" class="no-script-booking">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="action" value="{% if change_target %}change_time{% else %}book{% endif %}">
+          {% if change_target %}<input type="hidden" name="appointment_id" value="{{ change_target.id }}">{% endif %}
+          <label>Сул цаг
+            <select name="scheduled_at" required>
+              {% for slot in selected_day.slots %}<option value="{{ slot }}">{{ slot[11:16] }}</option>{% endfor %}
+            </select>
+          </label>
+          {% if not change_target %}
+          <label>Ярилцах сэдэв
+            <select name="topic">{% for topic in topics %}<option>{{ topic }}</option>{% endfor %}</select>
+          </label>
+          <label>Нэмэлт тайлбар <span>(заавал биш)</span><textarea name="note" maxlength="1000"></textarea></label>
+          {% endif %}
+          <button type="submit">Хүсэлт илгээх</button>
+        </form>
+      </noscript>
+    </section>
+  </div>
+
+  <aside class="consultation-side">
+    <section class="consultation-card">
+      <h2>Миний захиалгууд</h2>
+      <div class="my-appointments">
+        {% for appointment in appointments %}
+        <article class="my-appointment">
+          <div class="appointment-card-heading">
+            <strong>{{ appointment.scheduled_at.replace("T", " ") }}</strong>
+            <span class="status-pill status-{{ 'pending' if appointment.status == 'Хүлээгдэж буй' else 'confirmed' if appointment.status in ['Баталгаажсан', 'Дууссан'] else 'proposed' if appointment.status == 'Өөр цаг санал болгосон' else 'cancelled' }}">{{ appointment.status }}</span>
+          </div>
+          <p>{{ appointment.topic }}</p>
+          {% if appointment.cancel_reason %}<p class="cancel-reason">{{ appointment.cancel_reason }}</p>{% endif %}
+          {% if appointment.status == "Өөр цаг санал болгосон" %}
+          <div class="inline-actions">
+            <form method="post">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <input type="hidden" name="action" value="accept">
+              <input type="hidden" name="appointment_id" value="{{ appointment.id }}">
+              <button type="submit">Санал болгосон цагийг зөвшөөрөх</button>
+            </form>
+            <a class="text-action" href="{{ url_for('student_appointments', view='week', date=appointment.scheduled_at[:10], change_id=appointment.id) }}">Өөр цаг сонгох</a>
+          </div>
+          {% elif appointment.status in ["Хүлээгдэж буй", "Баталгаажсан"] %}
+          <div class="inline-actions">
+            <a class="text-action" href="{{ url_for('student_appointments', view='week', date=appointment.scheduled_at[:10], change_id=appointment.id) }}">Цаг өөрчлөх</a>
+            <form method="post" onsubmit="return confirm('Зөвлөгөөний хүсэлтийг цуцлах уу?')">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <input type="hidden" name="action" value="cancel">
+              <input type="hidden" name="appointment_id" value="{{ appointment.id }}">
+              <button type="submit" class="subtle-danger">Цуцлах</button>
+            </form>
+          </div>
+          {% endif %}
+        </article>
+        {% else %}
+        <div class="empty-appointments">
+          {{ calendar_mascot|safe }}
+          <p>Одоогоор захиалга алга. Өөрт тохирох сул цагийг сонгоорой.</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+  </aside>
+</section>
+
+<a class="emergency-floating" href="tel:108" aria-label="Яаралтай тусламж хэрэгтэй бол 108 руу залгах">
+  <span aria-hidden="true">!</span> Яаралтай тусламж · 108
+</a>
+
+<script>
+(() => {
+  const form = document.getElementById("booking-form");
+  if (!form) return;
+  const selectedSlot = document.getElementById("selected-slot");
+  const chosenTime = document.getElementById("chosen-time");
+  const topicStep = document.getElementById("booking-topic-step");
+  const confirmStep = document.getElementById("booking-confirm-step");
+  const summary = document.getElementById("booking-summary");
+  const changeTime = form.querySelector('input[name="action"]').value === "change_time";
+  document.querySelectorAll(".slot-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedSlot.value = button.dataset.slot;
+      chosenTime.textContent = `Сонгосон цаг: ${button.dataset.slot.replace("T", " ")}`;
+      topicStep.hidden = false;
+      confirmStep.hidden = true;
+      topicStep.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  });
+  document.getElementById("continue-booking").addEventListener("click", () => {
+    if (!selectedSlot.value) {
+      chosenTime.textContent = "Эхлээд календарь дээрээс сул цаг сонгоорой.";
+      return;
+    }
+    const topic = form.querySelector('input[name="topic"]:checked');
+    if (!changeTime && !topic) {
+      chosenTime.textContent = "Ярилцах сэдвээ сонгоорой.";
+      return;
+    }
+    summary.textContent = `${selectedSlot.value.replace("T", " ")} цагт уулзах хүсэлт илгээнэ.`;
+    confirmStep.hidden = false;
+    confirmStep.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  document.getElementById("back-to-topic").addEventListener("click", () => {
+    confirmStep.hidden = true;
+    topicStep.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+})();
+</script>
+{% endblock %}

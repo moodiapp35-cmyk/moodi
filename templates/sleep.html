@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Нойр ба амралт · MoodMate{% endblock %}
+{% block content %}
+<h1>Нойр ба амралт</h1>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<section class="sleep-layout">
+  <form class="sleep-form" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <h2>Өнөөдрийн нойр</h2>
+    <label>Унтахаар хэвтсэн цаг
+      <input type="time" name="bedtime" required>
+    </label>
+    <label>Сэрсэн цаг
+      <input type="time" name="wake_time" required>
+    </label>
+    <label>Нойрны чанар
+      <select name="quality" required>
+        <option value="">Сонгох</option>
+        {% for value in range(1,6) %}
+        <option value="{{ value }}">{{ value }} — {% if value == 1 %}Огт амраагүй{% elif value == 2 %}Дутуу амарсан{% elif value == 3 %}Дунд зэрэг амарсан{% elif value == 4 %}Сайн амарсан{% else %}Маш сайн амарсан{% endif %}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit">Хадгалах</button>
+  </form>
+  <div class="sleep-guide">
+    <h2>Нойрны богино зөвлөмж</h2>
+    <article><h3>Тогтмол хуваарь</h3><p>Өдөр бүр ойролцоо цагт унтаж, сэрэхийг хичээгээрэй.</p></article>
+    <article><h3>Дэлгэцээс завсарлага аваарай</h3><p>Унтахаас 30 минутын өмнө дэлгэцээ хойш тавьж үзээрэй.</p></article>
+    <article><h3>Тайван орчин</h3><p>Унтлагын өрөөгөө сэрүүхэн, бүдэг гэрэлтэй, чимээгүй байлгаарай.</p></article>
+  </div>
+</section>
+<section class="trend-section">
+  <h2>7 хоногийн нойрны чанар</h2>
+  {% include "_trend.html" %}
+  <h2>30 хоногийн нойрны чанар</h2>
+</section>
+<div class="family-grid">
+  {% for log in trend_30 %}
+  <article class="card"><strong>{{ log.date }}</strong><p>Чанар: {{ log.quality }}/5</p></article>
+  {% endfor %}
+  {% if not trend_30 %}<article class="card"><p>Одоохондоо нойрны бүртгэл алга.</p></article>{% endif %}
+</div>
+{% endblock %}

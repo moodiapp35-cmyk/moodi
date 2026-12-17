@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Амьсгалын дасгал · MoodMate{% endblock %}
+{% block content %}
+<section class="confirmation">
+  <div class="breathing-layout">
+    <div id="mudi" class="breathing-mascot" aria-label="Амьсгалын хэмнэлийг дагаж буй Мууди">{{ mascot|safe }}</div>
+    <div class="breathing-copy">
+      <span class="breathing-kicker">4 · 4 · 4 АМЬСГАЛЫН ХЭМНЭЛ</span>
+      <h2 id="phase">Дасгалаа эхлүүлэхэд бэлэн үү?</h2>
+      <div id="countdown" class="breathing-countdown" aria-live="polite">4</div>
+      <p id="breathing-note">Тухтай сууж эсвэл зогсоод, амьсгалаа аяархан ажиглаарай.</p>
+      <button id="start" type="button">Дасгал эхлүүлэх</button>
+    </div>
+  </div>
+  <form id="complete-form" method="post" hidden>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button type="submit">Дасгалыг дуусгах</button>
+  </form>
+</section>
+<script>
+const start=document.getElementById("start");
+const phase=document.getElementById("phase");
+const countdown=document.getElementById("countdown");
+const note=document.getElementById("breathing-note");
+const mudi=document.getElementById("mudi");
+
+async function countdownPhase(label, message, seconds, scale){
+ phase.textContent=label;
+ note.textContent=message;
+ mudi.style.transform=`scale(${scale})`;
+ for(let remaining=seconds; remaining>=1; remaining--){
+  countdown.textContent=remaining;
+  await new Promise(resolve=>setTimeout(resolve,1000));
+ }
+}
+
+start.onclick=async()=>{
+ start.disabled=true;
+ for(let round=1; round<=4; round++){
+  await countdownPhase(`Амьсгал авах · ${round}-р давталт`, "Амьсгалаа хамраараа аажмаар авч, биеэ тайван байлгаарай.", 4, 1.16);
+  await countdownPhase(`Амьсгалаа түр барих · ${round}-р давталт`, "Хэрэв тухтай байвал амьсгалаа богино хугацаанд бариарай. Мөрөө суллаарай.", 4, 1.16);
+  await countdownPhase(`Амьсгалаа гаргах · ${round}-р давталт`, "Амьсгалаа амаараа аажмаар, зөөлөн гаргаарай.", 4, 1);
+ }
+ phase.textContent="Дасгал дууслаа";
+ countdown.textContent="✓";
+ note.textContent="4 · 4 · 4 амьсгалын дасгал дууслаа. Бие, сэтгэлдээ ямар мэдрэмж төрж байгааг анзаараарай.";
+ mudi.style.transform="scale(1)";
+ document.getElementById("complete-form").hidden=false;
+};
+</script>
+{% endblock %}

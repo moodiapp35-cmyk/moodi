@@ -1,0 +1,13 @@
+﻿# Local environment and generated files
+.venv/
+__pycache__/
+*.py[cod]
+*.bak
+
+# Local student and app data (may contain personal or sensitive records)
+data/*
+!data/make_data.py
+
+# Local exports and deployment bundles
+*.zip
+*.xlsx

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Аюулгүй байдлын бүртгэл · MoodMate{% endblock %}
+{% block content %}
+<h1>Аюулгүй байдлын бүртгэл</h1>
+<table>
+  <thead><tr><th>Цаг</th><th>Эрх</th><th>Хэрэглэгч</th><th>Үйлдэл</th><th>Зорилго</th><th>Тайлбар</th></tr></thead>
+  <tbody>
+  {% for row in events.itertuples() %}
+  <tr><td>{{ row.created_at }}</td><td>{{ row.actor_role }}</td><td>{{ row.actor_name }}</td><td>{{ row.action }}</td><td>{{ row.target }}</td><td>{{ row.detail }}</td></tr>
+  {% else %}
+  <tr><td colspan="6">Бүртгэл алга.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

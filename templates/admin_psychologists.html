@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Сэтгэл зүйчийн удирдлага · MoodMate{% endblock %}
+{% block content %}
+<header class="journal-header">
+  <div>
+    <small>УДИРДЛАГА</small>
+    <h1>Сэтгэл зүйчийн бүртгэл</h1>
+  </div>
+  <span>Сургуулийн хариуцлага, эрх болон идэвхтэй байдал</span>
+</header>
+
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<section class="admin-form-card">
+  <h2>Шинэ сэтгэл зүйч бүртгэх</h2>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="action" value="create">
+    <label>Нэвтрэх нэр
+      <input name="username" required maxlength="80" placeholder="Жишээ: psych01">
+    </label>
+    <label>Нууц үг
+      <input name="password" type="password" minlength="8" required>
+    </label>
+    <label>Овог
+      <input name="surname" required>
+    </label>
+    <label>Нэр
+      <input name="name" required>
+    </label>
+    <label>И-мэйл
+      <input name="email" type="email" required>
+    </label>
+    <label>Сургууль
+      <input name="school" required placeholder="Сургуулийн нэр">
+    </label>
+    <label>Анги
+      <input name="classes" placeholder="Жишээ: 7А, 8Б">
+    </label>
+    <label>Бүлэг
+      <input name="groups" placeholder="Жишээ: A, Б">
+    </label>
+    <button type="submit">Бүртгэл үүсгэх</button>
+  </form>
+</section>
+
+<section class="history-section">
+  <h2>Бүртгэлтэй сэтгэл зүйчид</h2>
+  {% for row in psychologists.itertuples() %}
+  <form method="post" class="admin-user-row">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="action" value="update">
+    <input type="hidden" name="username" value="{{ row.username }}">
+    <strong>{{ row.name or row.username }} {{ row.surname or '' }}</strong>
+    <input name="school" value="{{ row.school or '' }}" placeholder="Сургууль" required>
+    <input name="classes" value="{{ row.class or '' }}" placeholder="Анги">
+    <input name="groups" value="{{ row.group or '' }}" placeholder="Бүлэг">
+    <select name="status">
+      <option value="active" {% if row.status == 'active' or not row.status %}selected{% endif %}>Идэвхтэй</option>
+      <option value="inactive" {% if row.status == 'inactive' %}selected{% endif %}>Идэвхгүй</option>
+    </select>
+    <input name="password" type="password" minlength="8" placeholder="Шинэ нууц үг (заавал биш)">
+    <button type="submit" name="save">Хадгалах</button>
+  </form>
+  <form method="post" class="delete-user-form" onsubmit="return confirm('Сэтгэл зүйчийн бүртгэлийг устгах уу?')">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="action" value="delete">
+    <input type="hidden" name="username" value="{{ row.username }}">
+    <button class="danger" type="submit">Устгах</button>
+  </form>
+  {% else %}
+  <p>Сэтгэл зүйчийн бүртгэл алга.</p>
+  {% endfor %}
+</section>
+{% endblock %}

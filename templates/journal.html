@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Миний тэмдэглэл · MoodMate{% endblock %}
+{% block content %}
+<header class="journal-header">
+  <div>
+    <small>ӨДӨРИЙН ТЭМДЭГЛЭЛ</small>
+    <h1>Миний тэмдэглэл</h1>
+  </div>
+  <span>Мэдрэмжээ бичиж, зураг оруулж эсвэл зурж илэрхийлээрэй.</span>
+</header>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<section class="journal-layout">
+  <form class="journal-form" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Бичвэр
+      <textarea name="text" maxlength="5000" placeholder="Өнөөдөр юу анзаарсан бэ?"></textarea>
+    </label>
+    <div class="drawing-tools" aria-label="Зурах хэрэгсэл">
+      <button type="button" data-tool="pen" class="tool-button active">Үзэг</button>
+      <button type="button" data-tool="marker" class="tool-button">Маркер</button>
+      <button type="button" data-tool="eraser" class="tool-button">Арилгагч</button>
+      <label>Өнгө
+        <input type="color" id="drawing-color" value="#7668D7">
+      </label>
+      <label>Шугамын зузаан
+        <input type="range" id="drawing-size" min="2" max="24" value="5">
+      </label>
+      <button type="button" id="undo-drawing" class="tool-button">Буцаах</button>
+      <button type="button" id="clear-drawing" class="tool-button">Цэвэрлэх</button>
+    </div>
+    <label>Зураг оруулах
+      <input type="file" name="image" accept="image/png,image/jpeg">
+    </label>
+    <label>Зурж илэрхийлэх
+      <canvas id="journal-canvas" width="700" height="360"></canvas>
+    </label>
+    <input type="hidden" name="drawing" id="drawing-data">
+    <button type="submit" id="save-journal">Хадгалах</button>
+  </form>
+  <aside class="sleep-guide">
+    <h2>Бичиж, зураг оруулж эсвэл зурж болно</h2>
+    <p>Өөрт тохирох хэлбэрээ сонгоорой.</p>
+  </aside>
+</section>
+<section class="history-section">
+  <h2>Өмнөх оруулгууд</h2>
+  {% for row in entries.itertuples() %}
+  <article class="journal-entry">
+    <strong>{{ row.date }}</strong>
+    {% if row.text %}<p>{{ row.text }}</p>{% endif %}
+    {% if row.drawing_data %}<img src="{{ row.drawing_data }}" alt="Тэмдэглэлд зурсан зураг">{% endif %}
+    {% if row.image_name %}<img src="{{ url_for('static', filename='uploads/' + row.image_name) }}" alt="Оруулсан зураг">{% endif %}
+  </article>
+  {% else %}
+  <p>Тэмдэглэл алга.</p>
+  {% endfor %}
+</section>
+<script>
+const canvas=document.getElementById('journal-canvas');
+const ctx=canvas.getContext('2d');
+const history=[];
+let drawing=false;
+let tool='pen';
+
+ctx.fillStyle='#fff';
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.lineCap='round';
+ctx.lineJoin='round';
+history.push(ctx.getImageData(0,0,canvas.width,canvas.height));
+
+function point(event){
+ const rect=canvas.getBoundingClientRect();
+ return {
+  x:(event.clientX-rect.left)*(canvas.width/rect.width),
+  y:(event.clientY-rect.top)*(canvas.height/rect.height)
+ };
+}
+
+function configureStroke(){
+ const size=Number(document.getElementById('drawing-size').value);
+ const color=document.getElementById('drawing-color').value;
+ ctx.globalAlpha=tool==='marker'?0.28:1;
+ ctx.strokeStyle=tool==='eraser'?'#fff':color;
+ ctx.lineWidth=tool==='eraser'?Math.max(size*2.2,18):tool==='marker'?size*2:size;
+ ctx.globalCompositeOperation='source-over';
+}
+
+document.querySelectorAll('[data-tool]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  tool=button.dataset.tool;
+  document.querySelectorAll('[data-tool]').forEach(item=>item.classList.remove('active'));
+  button.classList.add('active');
+ });
+});
+
+canvas.addEventListener('pointerdown',(event)=>{
+ drawing=true;
+ history.push(ctx.getImageData(0,0,canvas.width,canvas.height));
+ canvas.setPointerCapture(event.pointerId);
+ configureStroke();
+ const p=point(event);
+ ctx.beginPath();
+ ctx.moveTo(p.x,p.y);
+});
+canvas.addEventListener('pointermove',(event)=>{
+ if(!drawing)return;
+ const p=point(event);
+ ctx.lineTo(p.x,p.y);
+ ctx.stroke();
+});
+canvas.addEventListener('pointerup',()=>{drawing=false;ctx.globalAlpha=1});
+canvas.addEventListener('pointerleave',()=>{drawing=false;ctx.globalAlpha=1});
+
+document.getElementById('clear-drawing').addEventListener('click',()=>{
+ history.push(ctx.getImageData(0,0,canvas.width,canvas.height));
+ ctx.save();
+ ctx.globalAlpha=1;
+ ctx.globalCompositeOperation='source-over';
+ ctx.fillStyle='#fff';
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.restore();
+});
+
+document.getElementById('undo-drawing').addEventListener('click',()=>{
+ if(history.length>1){
+  history.pop();
+  ctx.putImageData(history[history.length-1],0,0);
+ }
+});
+
+document.getElementById('save-journal').addEventListener('click',()=>{
+ document.getElementById('drawing-data').value=canvas.toDataURL('image/png');
+});
+</script>
+{% endblock %}

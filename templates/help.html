@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Тусламж · MoodMate{% endblock %}
+{% block content %}
+<h1>Тусламж</h1>
+{% if urgent %}
+<section class="safety-alert">
+  <h2>Танд яаралтай тусламж хэрэгтэй байж болзошгүй</h2>
+  <p><strong>108 руу залгаж, итгэдэг насанд хүрсэн хүнтэй хамт байгаарай.</strong></p>
+  <a class="emergency-button" href="tel:108">108 руу залгах</a>
+</section>
+{% endif %}
+<section class="help-grid">
+  <article class="card">
+    <h2>Яаралтай үед</h2>
+    <p>Аюулгүй газар очиж, итгэдэг насанд хүрсэн хүнд мэдэгдээрэй. Яаралтай тусламж хэрэгтэй бол 108 руу залгаарай.</p>
+  </article>
+  <article class="card">
+    <h2>Сэтгэл зүйчтэй ярилцах</h2>
+    <p>Сургуулийн сэтгэл зүйчтэй уулзах хүсэлт илгээгээд, тохирсон цагаа батлуулаарай.</p>
+  </article>
+  <article class="card">
+    <h2>Нууцлал</h2>
+    <p>Сурагч зөвхөн өөрийн мэдээллийг харна. Багш зөвхөн нэргүй, нэгтгэсэн дүнг харна.</p>
+  </article>
+</section>
+{% if published_content %}
+<section class="history-section">
+  <h2>Нийтлэгдсэн зөвлөмж, дасгал, тест</h2>
+  {% for row in published_content %}
+  <article class="published-content">
+    <small>{{ row.category }}</small>
+    <h3>{{ row.title }}</h3>
+    <p>{{ row.body }}</p>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}
