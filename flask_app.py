@@ -560,7 +560,7 @@ def profile():
                 {item["id"] for item in AVATAR_COLORS},
             )
             session["avatar_configured"] = True
-            flash("Муудигаа хадгаллаа.")
+            flash("Мүүдийгээ хадгаллаа.")
             return redirect(url_for("student"))
 
     color_map = {item["id"]: item["hex"] for item in AVATAR_COLORS}
@@ -705,7 +705,7 @@ def student():
                 items,
                 {item["id"] for item in ACCESSORY_CATALOG},
             )
-            flash("Муудигаа хадгаллаа.")
+            flash("Мүүдийгээ хадгаллаа.")
             return redirect(url_for("student", family=selected_family))
         feeling = request.form.get("feeling", "")
         wants_talk = request.form.get("wants_talk") == "1"
