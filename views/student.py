@@ -226,7 +226,7 @@ if st.session_state.step in (1, 2):
         for item in ACCESSORY_CATALOG
     ]
 
-with st.expander("Мүүдигээ өөрчлөх", expanded=True):
+with st.expander("Муудигаа өөрчлөх", expanded=True):
     upcoming = [item for item in ACCESSORY_CATALOG if item["unlock_days"] > checkin_days]
     if upcoming:
         next_days = min(item["unlock_days"] for item in upcoming)

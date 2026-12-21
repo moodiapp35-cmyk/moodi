@@ -11,14 +11,12 @@
 <section class="confirmation">
   <a class="back" href="{{ url_for('student') }}">← Буцах</a>
   <h2>{{ confirmation.name }}</h2>
-  {% set g = confirmation.guidance %}
   <div class="feeling-detail-grid">
-    <article><h3>Энэ мэдрэмж юу вэ?</h3><p>{{ g.what }}</p></article>
-    <article><h3>Бие махбодод ямар шинж тэмдэг илэрч болох вэ?</h3><p>{{ g.body }}</p></article>
-    <article><h3>Юунаас үүдэж болох вэ?</h3><p>{{ g.cause }}</p></article>
-    <article><h3>Одоо юу хийж болно?</h3><p>{{ g.action }}</p></article>
+    <article><h3>Энэ мэдрэмж юу вэ?</h3><p>{{ confirmation.explain }}</p></article>
+    <article><h3>Юунаас болж болох вэ?</h3><p>{{ confirmation.cause }}</p></article>
+    <article><h3>Бие махбодод ямар шинж илэрч болох вэ?</h3><p>{{ confirmation.body }}</p></article>
+    <article><h3>Одоо юу хийж болох вэ?</h3><p>{{ confirmation.advice }}</p></article>
   </div>
-  <p><strong>Зөвлөмж:</strong> {{ confirmation.advice }}</p>
   <form method="post">
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
     <input type="hidden" name="action" value="talk_request">

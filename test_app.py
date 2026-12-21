@@ -5,13 +5,14 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 import pandas as pd
+import openpyxl
 
 import logic
 import auth
 import flask_app
 from consultation_store import ConsultationStore
 from flask_app import app
-from feelings import FAMILIES, feelings_of
+from feelings import FAMILIES, FEELINGS, feeling_guidance, feelings_of
 
 
 class MoodMateStageOneTests(unittest.TestCase):
@@ -135,11 +136,11 @@ class MoodMateStageOneTests(unittest.TestCase):
         )
         response = self.client.post(
             "/student?family=Баяртай",
-            data={"feeling": "Баясгалантай"},
+            data={"feeling": "Талархсан"},
             follow_redirects=True,
         )
         self.assertEqual(response.status_code, 200)
-        self.assertIn("Баясгалантай".encode("utf-8"), response.data)
+        self.assertIn("Талархсан".encode("utf-8"), response.data)
         checkins = logic.DATA / "checkins.csv"
         self.assertTrue(checkins.exists())
 
@@ -187,6 +188,44 @@ class MoodMateStageOneTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("Санаа зовсон".encode("utf-8"), response.data)
 
+    def test_journal_uses_icon_tools_without_stickers(self):
+        self.login_student()
+        logic.save_avatar_config(
+            30,
+            "sunny",
+            [],
+            {"glasses", "cap", "star_charm", "backpack", "phone"},
+            {"sunny", "berry", "mint", "sky"},
+        )
+        page = self.client.get("/journal")
+        self.assertEqual(page.status_code, 200)
+        self.assertNotIn("sticker".encode("ascii"), page.data.lower())
+        self.assertIn("icon-tool".encode("ascii"), page.data)
+        self.assertNotIn('name="image"'.encode("ascii"), page.data)
+
+        response = self.client.post(
+            "/journal",
+            data={
+                "text": "Өнөөдөр тайван.",
+                "drawing": "",
+            },
+            follow_redirects=True,
+        )
+        self.assertEqual(response.status_code, 200)
+        entries = logic.load_journal_entries(30)
+        self.assertEqual(entries.iloc[0]["image_name"], "")
+
+    def test_appointment_emergency_text_is_not_duplicated_and_status_cards_render(self):
+        self.login_student()
+        logic.save_appointment(30, "2099-12-21T15:30")
+        response = self.client.get("/student/appointments")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Яаралтай тусламж хэрэгтэй юу?".encode("utf-8"), response.data)
+        self.assertNotIn("emergency-floating".encode("ascii"), response.data)
+        self.assertIn("status-card".encode("ascii"), response.data)
+        self.assertIn("appointment-date-badge".encode("ascii"), response.data)
+        self.assertIn("status-icon".encode("ascii"), response.data)
+
     def test_talk_request_is_persisted(self):
         self.login_student()
         logic.save_avatar_config(
@@ -202,6 +241,7 @@ class MoodMateStageOneTests(unittest.TestCase):
             follow_redirects=True,
         )
         self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.request.path, "/student/appointments")
         self.assertTrue((logic.DATA / "checkins.csv").exists())
 
     def test_preview_changes_for_color_and_accessory(self):
@@ -259,11 +299,11 @@ class MoodMateStageOneTests(unittest.TestCase):
         )
         response = self.client.post(
             "/student?family=Айсан",
-            data={"feeling": "Түгших"},
+            data={"feeling": "Түгшсэн"},
             follow_redirects=True,
         )
         self.assertEqual(response.status_code, 200)
-        for label in ("Энэ мэдрэмж юу вэ?", "Бие махбодод ямар шинж илэрч болох вэ?", "Юунаас болж болох вэ?", "Одоо юу хийж болно?"):
+        for label in ("Энэ мэдрэмж юу вэ?", "Бие махбодод ямар шинж илэрч болох вэ?", "Юунаас болж болох вэ?", "Одоо юу хийж болох вэ?"):
             self.assertIn(label.encode("utf-8"), response.data)
 
     def test_help_high_risk_message_shows_immediate_safety_actions(self):
@@ -660,6 +700,59 @@ class MoodMateStageOneTests(unittest.TestCase):
         self.assertEqual(appointments[1]["status"], "Цуцлагдсан")
         self.assertTrue(appointments[1]["cancel_reason"])
 
+    def test_recommendation_workbook_matches_web_feelings(self):
+        workbook = openpyxl.load_workbook(
+            Path.home() / "Downloads" / "Medremjiin_san.xlsx",
+            data_only=True,
+        )["Мэдрэмжийн сан"]
+        checked = 0
+        mismatches = []
+        for row in workbook.iter_rows(min_row=2, values_only=True):
+            number, family, name, explain, cause, body, action = row
+            if not name:
+                continue
+            checked += 1
+            web = FEELINGS.get(name)
+            if web is None:
+                mismatches.append((name, "Дэд мэдрэмж"))
+                continue
+            if web["family"] != family:
+                mismatches.append((name, "Үндсэн мэдрэмж"))
+            if web["explain"].strip() != str(explain).strip():
+                mismatches.append((name, "Тайлбар"))
+            if web["cause"].strip() != str(cause).strip():
+                mismatches.append((name, "Юунаас болж болох"))
+            if web["body"].strip() != str(body).strip():
+                mismatches.append((name, "Биеийн шинж"))
+            if web["advice"].strip() != str(action).strip():
+                mismatches.append((name, "Зөвлөмж"))
+        self.assertEqual(checked, 36)
+        self.assertEqual(mismatches, [])
+
+    def test_specific_feeling_guidance_and_no_bad_feeling_names(self):
+        guidance = feeling_guidance("Талархсан")
+        self.assertIn("Талархлаа тухайн хүндээ", guidance["action"])
+        self.assertIn("дулаацах", guidance["body"])
+        self.assertIn("Хэн нэгэн", guidance["cause"])
+
+        self.login_student()
+        logic.save_avatar_config(
+            30,
+            "sunny",
+            [],
+            {"glasses", "cap", "star_charm", "backpack", "phone"},
+            {"sunny", "berry", "mint", "sky"},
+        )
+        response = self.client.post(
+            "/student?family=Баяртай",
+            data={"feeling": "Талархсан"},
+            follow_redirects=True,
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Талархлаа тухайн хүндээ".encode("utf-8"), response.data)
+        self.assertIn("Юунаас болж болох вэ?".encode("utf-8"), response.data)
+        self.assertIn("Бие махбодод ямар шинж илэрч болох вэ?".encode("utf-8"), response.data)
+
     def test_login_campaign_uses_animated_public_message_and_supplied_mascot(self):
         response = self.client.get("/login")
         self.assertEqual(response.status_code, 200)
@@ -734,9 +827,9 @@ class MoodMateStageOneTests(unittest.TestCase):
         ])
         signals = logic.build_risk_signals(30, df)
         types = {signal["type"] for signal in signals}
-        self.assertIn("Мэдрэмжийн дахин давтагдсан дохио", types)
+        self.assertIn("Сэтгэл санааны бага үнэлгээ давтагдсан", types)
         self.assertIn("Нойрны чанар буурсан", types)
-        self.assertIn("Аюултай утгатай мессеж", types)
+        self.assertIn("Аюултай утгатай зурвас", types)
 
     def test_breathing_help_and_week_mood_ui_gaps(self):
         self.login_student()

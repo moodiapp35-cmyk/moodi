@@ -6,31 +6,28 @@
     <small>ӨДӨРИЙН ТЭМДЭГЛЭЛ</small>
     <h1>Миний тэмдэглэл</h1>
   </div>
-  <span>Мэдрэмжээ бичиж, зураг оруулж эсвэл зурж илэрхийлээрэй.</span>
+  <span>Бодоод байгаагаа бичиж, зурах хэрэгслээр илэрхийлээрэй.</span>
 </header>
 {% if error %}<div class="error">{{ error }}</div>{% endif %}
 <section class="journal-layout">
-  <form class="journal-form" method="post" enctype="multipart/form-data">
+  <form class="journal-form" method="post">
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
     <label>Бичвэр
       <textarea name="text" maxlength="5000" placeholder="Өнөөдөр юу анзаарсан бэ?"></textarea>
     </label>
     <div class="drawing-tools" aria-label="Зурах хэрэгсэл">
-      <button type="button" data-tool="pen" class="tool-button active">Үзэг</button>
-      <button type="button" data-tool="marker" class="tool-button">Маркер</button>
-      <button type="button" data-tool="eraser" class="tool-button">Арилгагч</button>
-      <label>Өнгө
+      <button type="button" data-tool="pen" class="tool-button icon-tool active" aria-label="Үзэг" title="Үзэг"><span aria-hidden="true">✎</span><small>Үзэг</small></button>
+      <button type="button" data-tool="marker" class="tool-button icon-tool" aria-label="Маркер" title="Маркер"><span aria-hidden="true">◒</span><small>Маркер</small></button>
+      <button type="button" data-tool="eraser" class="tool-button icon-tool" aria-label="Арилгагч" title="Арилгагч"><span aria-hidden="true">⌫</span><small>Арилгагч</small></button>
+      <label class="icon-tool" title="Өнгө">Өнгө
         <input type="color" id="drawing-color" value="#7668D7">
       </label>
-      <label>Шугамын зузаан
+      <label class="size-tool" title="Шугамын зузаан">Шугам
         <input type="range" id="drawing-size" min="2" max="24" value="5">
       </label>
-      <button type="button" id="undo-drawing" class="tool-button">Буцаах</button>
-      <button type="button" id="clear-drawing" class="tool-button">Цэвэрлэх</button>
+      <button type="button" id="undo-drawing" class="tool-button icon-tool" aria-label="Буцаах" title="Буцаах"><span aria-hidden="true">↶</span><small>Буцаах</small></button>
+      <button type="button" id="clear-drawing" class="tool-button icon-tool" aria-label="Цэвэрлэх" title="Цэвэрлэх"><span aria-hidden="true">⌧</span><small>Цэвэрлэх</small></button>
     </div>
-    <label>Зураг оруулах
-      <input type="file" name="image" accept="image/png,image/jpeg">
-    </label>
     <label>Зурж илэрхийлэх
       <canvas id="journal-canvas" width="700" height="360"></canvas>
     </label>
@@ -38,8 +35,8 @@
     <button type="submit" id="save-journal">Хадгалах</button>
   </form>
   <aside class="sleep-guide">
-    <h2>Бичиж, зураг оруулж эсвэл зурж болно</h2>
-    <p>Өөрт тохирох хэлбэрээ сонгоорой.</p>
+    <h2>Бичиж эсвэл зурж болно</h2>
+    <p>Өөрт тохирох хэв маягаар мэдрэмжээ илэрхийлээрэй.</p>
   </aside>
 </section>
 <section class="history-section">
@@ -92,6 +89,7 @@ document.querySelectorAll('[data-tool]').forEach(button=>{
   button.classList.add('active');
  });
 });
+
 
 canvas.addEventListener('pointerdown',(event)=>{
  drawing=true;

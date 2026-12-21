@@ -345,29 +345,33 @@ def teacher_advice():
     assigned_class = str(user.get("class") or "").strip()
     if assigned_class:
         df = df[df["class"].astype(str).str.strip() == assigned_class]
-    students = df[["student_id", "name"]].drop_duplicates()
+    students = df[["student_id", "name", "class", "group"]].drop_duplicates()
     school_ids = set(students["student_id"].astype(int).tolist())
     if request.method == "POST":
         scheduled_at = request.form.get("scheduled_at", "")
-        student_id = request.form.get("student_id", type=int)
-        if not student_id or student_id not in school_ids:
-            flash("Сурагчийн мэдээллийг шалгаад дахин сонгоно уу.")
-        elif not scheduled_at:
+        note = request.form.get("note", "")
+        if not scheduled_at:
             flash("Огноо, цагаа сонгоно уу.")
         else:
             try:
-                save_appointment(student_id, scheduled_at)
+                consultation_store().create_teacher_appointment(
+                    str(user["username"]),
+                    user["school"],
+                    scheduled_at,
+                    topic="Багшийн зөвлөгөө",
+                    note=note,
+                )
             except ValueError as exc:
                 flash(str(exc))
             else:
-                log_audit_event("teacher", str(user["username"]), "Зөвлөгөөний цаг хүссэн", str(student_id))
+                log_audit_event("teacher", str(user["username"]), "Сэтгэл зүйчтэй уулзах цаг хүссэн", str(user["username"]))
                 flash("Сэтгэл зүйчийн зөвлөгөөний цагийн хүсэлт илгээгдлээ.")
-    appointments = load_appointments()
-    appointments = appointments[appointments["student_id"].isin(school_ids)].reset_index(drop=True)
+    teacher_appointments = consultation_store().list_teacher_appointments(
+        str(user["username"]), user["school"]
+    )
     return render_template(
         "teacher_advice.html",
-        students=students,
-        appointments=appointments,
+        teacher_appointments=teacher_appointments,
         published_content=load_content("Нийтэлсэн").to_dict("records"),
         school=user["school"],
         assigned_class=assigned_class,
@@ -556,7 +560,7 @@ def profile():
                 {item["id"] for item in AVATAR_COLORS},
             )
             session["avatar_configured"] = True
-            flash("Мүүдигээ хадгаллаа.")
+            flash("Муудигаа хадгаллаа.")
             return redirect(url_for("student"))
 
     color_map = {item["id"]: item["hex"] for item in AVATAR_COLORS}
@@ -692,7 +696,7 @@ def student():
         if request.form.get("action") == "talk_request":
             save_talk_request(student_id)
             flash("Сэтгэл зүйчтэй ярилцах хүсэлтээ илгээлээ.")
-            return redirect(url_for("student"))
+            return redirect(url_for("student_appointments"))
         if request.form.get("action") == "save_avatar":
             ids = request.form.getlist("accessory")
             items = [{"id": item_id} for item_id in ids]
@@ -701,7 +705,7 @@ def student():
                 items,
                 {item["id"] for item in ACCESSORY_CATALOG},
             )
-            flash("Мүүдигээ хадгаллаа.")
+            flash("Муудигаа хадгаллаа.")
             return redirect(url_for("student", family=selected_family))
         feeling = request.form.get("feeling", "")
         wants_talk = request.form.get("wants_talk") == "1"
@@ -769,16 +773,6 @@ def journal():
     error = None
     if request.method == "POST":
         image_name = ""
-        uploaded = request.files.get("image")
-        if uploaded and uploaded.filename:
-            suffix = (Path(uploaded.filename).suffix.lower())
-            if suffix not in {".png", ".jpg", ".jpeg"}:
-                error = "Зургаа PNG эсвэл JPG форматаар оруулаарай."
-            else:
-                safe_name = secure_filename(uploaded.filename)
-                filename = f"{student_id}_{secrets.token_hex(8)}_{safe_name}"
-                uploaded.save(UPLOAD_DIR / filename)
-                image_name = filename
         if not error:
             try:
                 save_journal_entry(

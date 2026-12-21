@@ -1,17 +1,17 @@
 {% extends "base.html" %}
-{% block title %}Мүүдигээ тохируулах · MoodMate{% endblock %}
+{% block title %}Муудигаа тохируулах · MoodMate{% endblock %}
 {% block content %}
 <section class="profile-page">
   <div>
     <small>МИНИЙ ПРОФАЙЛ</small>
-    <h1>{{ name }} · Мүүди</h1>
+    <h1>{{ name }} · Мууди</h1>
   </div>
   <div class="profile-layout">
     <div class="avatar-preview" id="avatar-preview">{{ preview_mascot|safe }}</div>
     <form method="post" class="avatar-form" id="avatar-form">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <fieldset>
-        <legend>Мүүдигийнхээ өнгийг сонгоорой</legend>
+        <legend>Муудигаа өнгийг сонгоорой</legend>
         <div class="color-grid">
           {% for color in avatar_colors %}
           <label class="color-option">
@@ -32,7 +32,7 @@
           {% endfor %}
         </div>
       </fieldset>
-      <button type="submit">Мүүдигээ хадгалах</button>
+      <button type="submit">Муудигаа хадгалах</button>
     </form>
   </div>
 </section>

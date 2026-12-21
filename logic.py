@@ -82,19 +82,19 @@ def _normalize_avatar_layout(
     unlocked_ids: Optional[set[str]] = None,
 ) -> list[dict[str, Any]]:
     if not isinstance(items, list):
-        raise ValueError("Мүүдигийн тохиргооны жагсаалт буруу байна.")
+        raise ValueError("Муудигаа тохиргооны жагсаалт буруу байна.")
     normalized = []
     seen = set()
     for item in items:
         if not isinstance(item, dict):
-            raise ValueError("Мүүдигийн хэрэгсэл бүрийн тохиргоо буруу байна.")
+            raise ValueError("Мууди хэрэгсэл бүрийн тохиргоо буруу байна.")
         accessory_id = item.get("id")
         if not isinstance(accessory_id, str) or not accessory_id:
-            raise ValueError("Мүүдигийн хэрэгслийн дугаар алга байна.")
+            raise ValueError("Мууди хэрэгслийн дугаар алга байна.")
         if unlocked_ids is not None and accessory_id not in unlocked_ids:
-            raise ValueError(f"Мүүдигийн хэрэгслийг хараахан нээгээгүй байна: {accessory_id}")
+            raise ValueError(f"Мууди хэрэгслийг хараахан нээгээгүй байна: {accessory_id}")
         if accessory_id in seen:
-            raise ValueError(f"Мүүди дээр ижил хэрэгслийг давхар сонгосон байна: {accessory_id}")
+            raise ValueError(f"Мууди дээр ижил хэрэгслийг давхар сонгосон байна: {accessory_id}")
         normalized.append({"id": accessory_id})
         seen.add(accessory_id)
     return normalized
@@ -106,10 +106,10 @@ def load_avatar_customization(student_id: int) -> list[dict]:
     with AVATAR_FILE.open(encoding="utf-8") as file:
         customizations = json.load(file)
     if not isinstance(customizations, dict):
-        raise ValueError("Мүүдигийн тохиргооны мэдээлэл буруу байна.")
+        raise ValueError("Муудигаа тохиргооны мэдээлэл буруу байна.")
     customization = customizations.get(str(student_id), {})
     if not isinstance(customization, dict):
-        raise ValueError(f"{student_id} дугаартай сурагчийн Мүүдигийн тохиргоо буруу байна.")
+        raise ValueError(f"{student_id} дугаартай сурагчийн Муудигаа тохиргоо буруу байна.")
     if "items" in customization:
         return _normalize_avatar_layout(customization["items"])
 
@@ -130,12 +130,12 @@ def load_avatar_config(student_id: int) -> dict[str, Any]:
     with AVATAR_FILE.open(encoding="utf-8") as file:
         customizations = json.load(file)
     if not isinstance(customizations, dict):
-        raise ValueError("Мүүдигийн тохиргооны мэдээлэл буруу байна.")
+        raise ValueError("Муудигаа тохиргооны мэдээлэл буруу байна.")
     customization = customizations.get(str(student_id), {})
     if not customization:
         return {"configured": False, "color": "sunny", "items": []}
     if not isinstance(customization, dict):
-        raise ValueError(f"{student_id} дугаартай сурагчийн Мүүдигийн тохиргоо буруу байна.")
+        raise ValueError(f"{student_id} дугаартай сурагчийн Муудигаа тохиргоо буруу байна.")
     color = customization.get("color", "sunny")
     items = _normalize_avatar_layout(customization.get("items", []))
     if "items" not in customization:
@@ -166,7 +166,7 @@ def save_avatar_config(
         with AVATAR_FILE.open(encoding="utf-8") as file:
             customizations = json.load(file)
         if not isinstance(customizations, dict):
-            raise ValueError("Мүүдигийн тохиргооны мэдээлэл буруу байна.")
+            raise ValueError("Муудигаа тохиргооны мэдээлэл буруу байна.")
     customizations[str(student_id)] = {"color": color, "items": normalized}
     AVATAR_FILE.write_text(
         json.dumps(customizations, ensure_ascii=False, indent=2) + "\n",
@@ -185,7 +185,7 @@ def save_avatar_customization(
         with AVATAR_FILE.open(encoding="utf-8") as file:
             customizations = json.load(file)
         if not isinstance(customizations, dict):
-            raise ValueError("Мүүдигийн тохиргооны мэдээлэл буруу байна.")
+            raise ValueError("Муудигаа тохиргооны мэдээлэл буруу байна.")
     customizations[str(student_id)] = {"items": normalized}
     AVATAR_FILE.write_text(
         json.dumps(customizations, ensure_ascii=False, indent=2) + "\n",

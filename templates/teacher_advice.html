@@ -1,48 +1,120 @@
 {% extends "base.html" %}
-{% block title %}Сэтгэл зүйчийн зөвлөмж · MoodMate{% endblock %}
+{% block title %}Сэтгэл зүйчийн зөвлөгөө · MoodMate{% endblock %}
 {% block content %}
-<header class="journal-header">
-  <div><small>{{ school }} · {{ assigned_class or "Бүх анги" }}</small><h1>Сэтгэл зүйчийн зөвлөмж</h1></div>
-  <span>Ангийн зөвлөмж болон цагийн хүсэлт</span>
-</header>
-<section class="history-section">
-  <h2>Нийтлэгдсэн зөвлөмж, агуулга</h2>
-  {% if published_content %}
-  <div class="landing-card-grid">
-    {% for row in published_content %}
-    <article class="landing-content-card">
-      <span>{{ row.category }}</span>
-      <h3>{{ row.title }}</h3>
-      <p>{{ row.body }}</p>
+<div class="advice-page teacher-advice-page">
+  <header class="advice-hero">
+    <div>
+      <p class="eyebrow">{{ school }} · {{ assigned_class or "Бүх анги" }}</p>
+      <h1>Сэтгэл зүйчийн зөвлөгөө</h1>
+      <p>Та уулзах сэдэв, өдөр, цагаа сонгоод хүсэлт илгээгээрэй.</p>
+    </div>
+  </header>
+
+  <section class="advice-grid">
+    <article class="advice-card booking-card">
+      <div class="section-heading">
+        <span class="section-icon">◷</span>
+        <div>
+          <p class="eyebrow">Шинэ уулзалт</p>
+          <h2>Хугацаа сонгох</h2>
+        </div>
+      </div>
+      <form method="post" class="appointment-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label for="appointment-date">Өдөр сонгох</label>
+        <input id="appointment-date" name="scheduled_date" type="date" required>
+
+        <label for="appointment-time">Цаг сонгох</label>
+        <select id="appointment-time" name="scheduled_time" required>
+          <option value="">Цаг сонгоно уу</option>
+          <option value="09:00">09:00</option>
+          <option value="10:00">10:00</option>
+          <option value="11:00">11:00</option>
+          <option value="13:00">13:00</option>
+          <option value="14:00">14:00</option>
+          <option value="15:00">15:00</option>
+          <option value="16:00">16:00</option>
+        </select>
+
+        <label for="appointment-note">Уулзалтын сэдэв</label>
+        <textarea id="appointment-note" name="note" rows="4" maxlength="1000" placeholder="Зөвлөгөө авах сэдвээ товч бичнэ үү"></textarea>
+
+        <input id="scheduled-at" type="hidden" name="scheduled_at">
+        <button type="submit" class="primary-action">Зөвлөгөө авах хүсэлт илгээх</button>
+      </form>
     </article>
-    {% endfor %}
-  </div>
-  {% else %}
-  <p>Одоогоор сэтгэл зүйчийн зөвлөмж нийтлэгдээгүй байна.</p>
-  {% endif %}
-</section>
-<section class="advice-booking">
-  <form method="post">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-    <label>Сурагч
-      <select name="student_id" required>
-        {% for row in students.itertuples() %}
-        <option value="{{ row.student_id }}">{{ row.name }}</option>
+
+    <article class="advice-card status-card">
+      <div class="section-heading">
+        <span class="section-icon">✓</span>
+        <div>
+          <p class="eyebrow">Миний захиалга</p>
+          <h2>Уулзалтын төлөв</h2>
+        </div>
+      </div>
+      {% if teacher_appointments %}
+      <div class="appointment-list">
+        {% for row in teacher_appointments %}
+        {% set status = row.status or "Хүлээгдэж буй" %}
+        <article class="appointment-item status-{{ 'confirmed' if status == 'Батлагдсан' else 'pending' if status in ('Хүлээгдэж буй', 'Санал тавьсан') else 'cancelled' }}">
+          <div class="status-icon">{% if status == 'Батлагдсан' %}✓{% elif status in ('Цуцлагдсан', 'Хасагдсан') %}×{% else %}◷{% endif %}</div>
+          <div class="appointment-info">
+            <strong>{{ row.topic or "Сэтгэл зүйчийн зөвлөгөө" }}</strong>
+            <span>{{ row.scheduled_at[:16].replace('T', ' · ') if row.scheduled_at else "Цаг олдоогүй" }}</span>
+          </div>
+          <span class="status-badge">{{ status }}</span>
+        </article>
         {% endfor %}
-      </select>
-    </label>
-    <label>Цагийн хүсэлт
-      <input type="datetime-local" name="scheduled_at" required>
-    </label>
-    <button type="submit">Зөвлөгөө авах хүсэлт илгээх</button>
-  </form>
-</section>
-<section class="history-section">
-  <h2>Ангийн цагийн хүсэлтүүд</h2>
-  {% for row in appointments.itertuples() %}
-  <article>  <strong>Сурагч {{ row.student_id }}</strong><span>{{ row.scheduled_at }}</span><span>{{ row.status }}</span></article>
-  {% else %}
-  <p>Цагийн хүсэлт алга.</p>
-  {% endfor %}
-</section>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <span>◷</span>
+        <p>Одоогоор уулзалтын хүсэлт алга.</p>
+      </div>
+      {% endif %}
+    </article>
+  </section>
+
+  <section class="history-section teacher-content-section">
+    <div class="section-heading">
+      <span class="section-icon">◎</span>
+      <div>
+        <p class="eyebrow">Нийтэлсэн мэдээлэл</p>
+        <h2>Сэтгэл зүйчийн зөвлөмж</h2>
+      </div>
+    </div>
+    {% if published_content %}
+    <div class="landing-card-grid">
+      {% for row in published_content %}
+      <article class="landing-content-card">
+        <span>{{ row.category }}</span>
+        <h3>{{ row.title }}</h3>
+        <p>{{ row.body }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="muted-copy">Одоогоор сэтгэл зүйчийн зөвлөмж нийтлэгдээгүй байна.</p>
+    {% endif %}
+  </section>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const dateInput = document.getElementById("appointment-date");
+  const timeInput = document.getElementById("appointment-time");
+  const scheduledAt = document.getElementById("scheduled-at");
+  const form = dateInput.closest("form");
+  const today = new Date();
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth() + 1).padStart(2, "0");
+  const dd = String(today.getDate()).padStart(2, "0");
+  dateInput.min = `${yyyy}-${mm}-${dd}`;
+  form.addEventListener("submit", function () {
+    if (dateInput.value && timeInput.value) {
+      scheduledAt.value = `${dateInput.value}T${timeInput.value}`;
+    }
+  });
+});
+</script>
 {% endblock %}

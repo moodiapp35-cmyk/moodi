@@ -1,4 +1,4 @@
-"""Мүүди – MoodMate-ийн дүр (SVG-ээр код дотор зурагдана, гадаад зураг шаардахгүй).
+"""Мууди – MoodMate-ийн дүр (SVG-ээр код дотор зурагдана, гадаад зураг шаардахгүй).
 
 mascot_svg(expr, color, size)   -> SVG текст
 mascot_img(expr, color, size)   -> Streamlit-д <img> болгон харуулах HTML (base64)
@@ -210,31 +210,18 @@ FAMILY_EXPR = {"Баяртай": "joy_big", "Хүчтэй": "proud", "Тайва
                "Гунигтай": "sad", "Айсан": "worried", "Ууртай": "angry"}
 
 FEELING_EXPR = {
- # Баяртай
- "Догдлох": "joy_big", "Эрч хүчтэй": "energy", "Баясгалантай": "happy", "Бүтээлч": "starry",
- "Хөөрөх": "joy_big", "Итгэл дүүрэн": "cool", "Зоримог": "cool", "Урамших": "starry",
- "Хөгжилдөх": "wink_grin", "Сэтгэл хангалуун": "happy", "Өөдрөг": "happy_up",
- # Хүчтэй
- "Найдвартай": "determined", "Хэрэгтэй гэдгээ мэдрэх": "warm", "Хүлээн зөвшөөрөгдөх": "warm",
- "Хүндлэгдэх": "grateful", "Бахархах": "proud", "Сэрэмжтэй": "alert", "Итгэлтэй": "cool",
- "Анхааралтай": "thinking_smart", "Үнэ цэнтэй": "warm", "Үр бүтээлтэй": "proud",
- "Амжилттай": "joy_big", "Гайхширах": "surprised",
- # Тайван
- "Хангалуун": "calm", "Бодолтой": "thinking", "Дотно": "love", "Хайрлах": "love", "Итгэх": "warm",
- "Халамжлах": "love", "Амрах": "calm", "Хариуцлагатай": "determined", "Амгалан": "calm",
- "Энх тайван": "calm", "Талархсан": "grateful",
- # Гунигтай
- "Гэмших": "ashamed", "Ичсэн": "shy", "Гутрах": "sad", "Ганцаардах": "lonely", "Сонирхолгүй": "bored",
- "Ядарсан": "sleepy", "Сэтгэл гутарсан": "cry", "Өөрийгөө буруутгах": "ashamed", "Өөрийгөө дутуу үнэлэх": "sad_small",
- "Тусгаарлагдах": "lonely", "Үл хайхрах": "lonely", "Нурмайх": "cry",
- # Айсан
- "Эргэлзэх": "thinking_worried", "Үл тоогдох": "lonely", "Өөрийн үнэ цэнэд эргэлзэх": "numb", "Хүлцэх": "gritted",
- "Итгэлгүй": "numb", "Түгших": "worried", "Цөхрөх": "cry", "Утгагүй": "numb",
- "Өөртөө хэт шүүмхий": "ashamed", "Санаа зовсон": "scared", "Цочирдох": "scared",
- # Ууртай
- "Шархлах": "hurt", "Гомдсон": "angry_side", "Гомдолтой": "annoyed", "Амиа бодох": "pouty",
- "Үзэн ядах": "angry", "Шүүмжлэх": "annoyed", "Алслагдах": "lonely", "Доромжилсон": "hurt",
- "Дарамтай": "scared", "Сэжигтэй": "suspicious", "Итгэхгүй": "suspicious",
+ "Талархсан": "grateful", "Бахархсан": "proud", "Догдолсон": "joy_big",
+ "Хөгжилтэй": "wink_grin", "Найдвар тээсэн": "happy_up", "Дотно": "love",
+ "Итгэлтэй": "cool", "Зоригтой": "cool", "Эрч хүчтэй": "energy",
+ "Шийдэмгий": "determined", "Тэсвэртэй": "gritted", "Урам зоригтой": "starry",
+ "Тайвширсан": "calm", "Сэтгэл хангалуун": "happy", "Аюулгүй": "love",
+ "Төвлөрсөн": "thinking_smart", "Ая тухтай": "calm", "Хүлээн зөвшөөрсөн": "grateful",
+ "Уйтгартай": "bored", "Ганцаардсан": "lonely", "Урам хугарсан": "sad_small",
+ "Гомдсон": "angry_side", "Гэмшсэн": "ashamed", "Сэтгэл ядарсан": "sleepy",
+ "Түгшсэн": "worried", "Санаа зовсон": "scared", "Сандарсан": "scared",
+ "Эмээсэн": "scared", "Ичсэн": "shy", "Дарамттай": "scared",
+ "Бухимдсан": "annoyed", "Уцаарласан": "angry_side", "Дургүйцсэн": "annoyed",
+ "Хилэгнэсэн": "angry", "Атаархсан": "hurt", "Шударга бусыг мэдэрсэн": "suspicious",
 }
 
 
@@ -447,7 +434,7 @@ def _accessory(name: str, x: float, y: float, scales=None) -> str:
         "trucker_hat": ('<path d="M-27 7 Q-22 -21 0 -21 Q22 -21 27 7Z" fill="#58D8D0" stroke="#2B2D42" stroke-width="3"/>'
                         '<path d="M-27 0 Q0 -7 27 0 L27 8 H-27Z" fill="#FF82B2" stroke="#2B2D42" stroke-width="3"/>'
                         '<path d="M-15 -12 V-2 M-8 -16 V-3 M0 -17 V-4 M8 -16 V-3 M15 -12 V-2" stroke="#fff" stroke-width="2"/>'
-                        '<text x="0" y="-3" text-anchor="middle" font-size="7" font-weight="900" fill="#2B2D42" font-family="Arial">Мүүди</text>'),
+                        '<text x="0" y="-3" text-anchor="middle" font-size="7" font-weight="900" fill="#2B2D42" font-family="Arial">Мууди</text>'),
         "phone_charms": ('<rect x="-14" y="-25" width="28" height="50" rx="7" fill="#B99BFF" stroke="#2B2D42" stroke-width="3"/>'
                          '<rect x="-10" y="-19" width="20" height="38" rx="4" fill="#BDEAFF"/>'
                          + _heart(0, -4, 4, "#FF5C8A")

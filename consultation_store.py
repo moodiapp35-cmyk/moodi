@@ -59,6 +59,8 @@ class ConsultationStore:
                 CREATE TABLE IF NOT EXISTS appointments (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     student_id INTEGER NOT NULL,
+                    owner_role TEXT NOT NULL DEFAULT 'student',
+                    owner_id TEXT NOT NULL DEFAULT '',
                     school TEXT NOT NULL,
                     scheduled_at TEXT NOT NULL,
                     status TEXT NOT NULL,
@@ -150,6 +152,18 @@ class ConsultationStore:
                 );
                 """
             )
+            appointment_columns = {
+                row["name"]
+                for row in connection.execute("PRAGMA table_info(appointments)").fetchall()
+            }
+            if "owner_role" not in appointment_columns:
+                connection.execute(
+                    "ALTER TABLE appointments ADD COLUMN owner_role TEXT NOT NULL DEFAULT 'student'"
+                )
+            if "owner_id" not in appointment_columns:
+                connection.execute(
+                    "ALTER TABLE appointments ADD COLUMN owner_id TEXT NOT NULL DEFAULT ''"
+                )
             connection.execute("BEGIN IMMEDIATE")
             imported = connection.execute(
                 "SELECT value FROM store_meta WHERE key = 'legacy_csv_imported'"
@@ -165,6 +179,31 @@ class ConsultationStore:
             raise
         finally:
             connection.close()
+
+    def create_teacher_appointment(
+        self,
+        teacher_id: str,
+        school: str,
+        scheduled_at: str,
+        topic: str = "Багшийн зөвлөгөө",
+        note: str = "",
+        validate_availability: bool = True,
+    ) -> dict[str, Any]:
+        if topic not in {*APPOINTMENT_TOPICS, "Багшийн зөвлөгөө"}:
+            raise ValueError("Сэдвээ сонгоно уу.")
+        return self.create_appointment(
+            0,
+            school,
+            scheduled_at,
+            topic,
+            note,
+            urgent=False,
+            validate_availability=validate_availability,
+            actor_role="teacher",
+            actor_id=teacher_id,
+            owner_role="teacher",
+            owner_id=teacher_id,
+        )
 
     def _student_schools(self) -> dict[int, str]:
         path = self.data_dir / "students.csv"
@@ -415,6 +454,22 @@ class ConsultationStore:
             raise ValueError("Сурагчийн сургуулийн мэдээлэл олдсонгүй.")
         return school
 
+    def list_teacher_appointments(self, teacher_id: str, school: str) -> list[dict[str, Any]]:
+        self._initialize()
+        connection = self._connect()
+        try:
+            rows = connection.execute(
+                """
+                SELECT * FROM appointments
+                WHERE owner_role = 'teacher' AND owner_id = ? AND school = ?
+                ORDER BY scheduled_at DESC
+                """,
+                (teacher_id, school),
+            ).fetchall()
+            return [self._appointment_dict(row) or {} for row in rows]
+        finally:
+            connection.close()
+
     def create_appointment(
         self,
         student_id: int,
@@ -426,12 +481,14 @@ class ConsultationStore:
         validate_availability: bool = True,
         actor_role: str = "student",
         actor_id: str = "",
+        owner_role: str = "",
+        owner_id: str = "",
     ) -> dict[str, Any]:
         self._initialize()
         school = school.strip()
         if not school:
             raise ValueError("Сургуулийн мэдээлэл олдсонгүй.")
-        if topic not in APPOINTMENT_TOPICS:
+        if topic not in APPOINTMENT_TOPICS and owner_role not in ("teacher",):
             raise ValueError("Сэдвээ жагсаалтаас сонгоно уу.")
         note = note.strip()
         if len(note) > 1000:
@@ -461,8 +518,8 @@ class ConsultationStore:
                 """
                 INSERT INTO appointments(
                     student_id, school, scheduled_at, status, topic, note, urgent,
-                    created_at, updated_at
-                ) VALUES(?, ?, ?, 'Хүлээгдэж буй', ?, ?, ?, ?, ?)
+                    owner_role, owner_id, created_at, updated_at
+                ) VALUES(?, ?, ?, 'Хүлээгдэж буй', ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     int(student_id),
@@ -471,6 +528,8 @@ class ConsultationStore:
                     topic,
                     note,
                     int(urgent),
+                    owner_role or actor_role,
+                    owner_id or actor_id,
                     now,
                     now,
                 ),
