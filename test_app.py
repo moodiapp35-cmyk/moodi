@@ -340,6 +340,7 @@ class MoodMateStageOneTests(unittest.TestCase):
         self.assertIn("Багшийн бүртгэл удирдах".encode("utf-8"), dashboard.data)
         self.assertIn('aria-label="Алгоритмын шалгалт"'.encode("utf-8"), dashboard.data)
         self.assertIn("Шуурхай үйлдэл".encode("utf-8"), dashboard.data)
+        self.assertNotIn("Хариу хүлээж буй зөвлөгөөний хүсэлт".encode("utf-8"), dashboard.data)
 
     def test_psychologist_can_manage_only_own_school_teachers(self):
         other_school_teacher = auth.register_teacher(

@@ -100,18 +100,6 @@
   </div>
   {% endfor %}
 </section>
-<section class="pending-section">
-  <h2>Хариу хүлээж буй зөвлөгөөний хүсэлт</h2>
-  {% if pending_requests %}
-  <ul>
-    {% for request in pending_requests %}
-    <li>Сурагчийн дугаар {{ request.student_id }} · {{ request.scheduled_at }}</li>
-    {% endfor %}
-  </ul>
-  {% else %}
-  <p>Хүлээгдэж буй хүсэлт алга.</p>
-  {% endif %}
-</section>
 <table>
   <thead><tr><th>Сурагч</th><th>Анги</th><th>Бүлэг</th><th>Түвшин</th><th>Шалтгаан</th></tr></thead>
   <tbody>
