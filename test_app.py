@@ -114,6 +114,11 @@ class MoodMateStageOneTests(unittest.TestCase):
 
     def test_avatar_save_is_limited_to_one_color_and_one_accessory(self):
         self.login_student()
+        profile = self.client.get("/profile")
+        self.assertEqual(profile.status_code, 200)
+        self.assertIn("Миний Мүүди".encode("utf-8"), profile.data)
+        self.assertNotIn("nan".encode("ascii"), profile.data)
+
         response = self.client.post(
             "/profile",
             data={"color": "mint", "accessory": "glasses"},
@@ -892,6 +897,8 @@ class MoodMateStageOneTests(unittest.TestCase):
     def test_public_landing_login_roles_and_teacher_advice(self):
         landing = self.client.get("/")
         self.assertEqual(landing.status_code, 200)
+        self.assertIn("Мүүди-тэй хамт".encode("utf-8"), landing.data)
+        self.assertNotIn("Мүүдитэй".encode("utf-8"), landing.data)
         self.assertIn("landing-hero".encode("ascii"), landing.data)
         self.assertIn(b'id="theme-toggle"', landing.data)
         self.assertIn("Эцэг эхчүүдэд".encode("utf-8"), landing.data)
