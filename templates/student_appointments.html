@@ -134,7 +134,7 @@
           </label>
           <label class="priority-option">
             <input type="checkbox" name="urgent" value="1">
-            <span><strong>Ойрын хугацаанд хариу авах хэрэгтэй</strong><small>Энэ нь яаралтай тусламжийг орлохгүй. Аюул тулгарвал 108 руу залгаарай.</small></span>
+            <span><strong>Ойрын хугацаанд хариу авах хэрэгтэй</strong><small>Сэтгэл зүйч хүсэлтийг боломжтой үедээ түрүүлж шалгана.</small></span>
           </label>
           {% endif %}
           <button type="button" id="continue-booking">Үргэлжлүүлэх</button>
@@ -178,12 +178,20 @@
       <h2>Миний захиалгууд</h2>
       <div class="my-appointments">
         {% for appointment in appointments %}
-        <article class="my-appointment">
+        {% set status_class = 'pending' if appointment.status == 'Хүлээгдэж буй' else 'confirmed' if appointment.status in ['Баталгаажсан', 'Дууссан'] else 'proposed' if appointment.status == 'Өөр цаг санал болгосон' else 'cancelled' %}
+        {% set status_icon = '◷' if status_class == 'pending' else '✓' if status_class == 'confirmed' else '↗' if status_class == 'proposed' else '×' %}
+        <article class="my-appointment status-card status-{{ status_class }}">
           <div class="appointment-card-heading">
-            <strong>{{ appointment.scheduled_at.replace("T", " ") }}</strong>
-            <span class="status-pill status-{{ 'pending' if appointment.status == 'Хүлээгдэж буй' else 'confirmed' if appointment.status in ['Баталгаажсан', 'Дууссан'] else 'proposed' if appointment.status == 'Өөр цаг санал болгосон' else 'cancelled' }}">{{ appointment.status }}</span>
+            <div class="appointment-date-badge">
+              <span aria-hidden="true">◷</span>
+              <strong>{{ appointment.scheduled_at.replace("T", " ") }}</strong>
+            </div>
+            <span class="status-pill status-{{ status_class }}" aria-label="Төлөв: {{ appointment.status }}">
+              <span class="status-icon" aria-hidden="true">{{ status_icon }}</span>
+              {{ appointment.status }}
+            </span>
           </div>
-          <p>{{ appointment.topic }}</p>
+          <p class="appointment-topic"><span aria-hidden="true">💬</span>{{ appointment.topic }}</p>
           {% if appointment.cancel_reason %}<p class="cancel-reason">{{ appointment.cancel_reason }}</p>{% endif %}
           {% if appointment.status == "Өөр цаг санал болгосон" %}
           <div class="inline-actions">
@@ -217,10 +225,6 @@
     </section>
   </aside>
 </section>
-
-<a class="emergency-floating" href="tel:108" aria-label="Яаралтай тусламж хэрэгтэй бол 108 руу залгах">
-  <span aria-hidden="true">!</span> Яаралтай тусламж · 108
-</a>
 
 <script>
 (() => {
