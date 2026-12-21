@@ -930,6 +930,43 @@ class MoodMateStageOneTests(unittest.TestCase):
         self.assertEqual(advice.status_code, 200)
         self.assertIn("Ангийн хяналтын самбар".encode("utf-8"), teacher.data)
 
+    def test_teacher_advice_uses_configured_free_slots(self):
+        from datetime import date
+
+        store = ConsultationStore(logic.DATA)
+        future = date.today() + timedelta(days=7)
+        hours = {weekday: None for weekday in range(7)}
+        hours[future.weekday()] = ("09:00", "11:00")
+        store.save_working_hours("Сургуулийн №1", hours)
+
+        with self.client.session_transaction() as session:
+            session["user"] = {
+                "user_id": "t1",
+                "username": "teacher1",
+                "role": "teacher",
+                "school": "Сургуулийн №1",
+                "class": "7А",
+            }
+
+        advice = self.client.get("/teacher/advice")
+        self.assertEqual(advice.status_code, 200)
+        self.assertIn(future.isoformat().encode("ascii"), advice.data)
+        self.assertIn(f'{future.isoformat()}T09:00'.encode("ascii"), advice.data)
+        self.assertNotIn(b'T16:00"', advice.data)
+
+        response = self.client.post(
+            "/teacher/advice",
+            data={
+                "scheduled_at": f"{future.isoformat()}T09:00",
+                "note": "Ангийн сэтгэл зүйн зөвлөгөө",
+            },
+            follow_redirects=True,
+        )
+        self.assertEqual(response.status_code, 200)
+        appointments = store.list_teacher_appointments("teacher1", "Сургуулийн №1")
+        self.assertEqual(len(appointments), 1)
+        self.assertEqual(appointments[0]["scheduled_at"], f"{future.isoformat()}T09:00")
+
     def test_landing_uses_calm_mascot(self):
         with patch("flask_app.mascot_img", return_value='<img alt="calm mascot">') as render_mascot:
             response = self.client.get("/")

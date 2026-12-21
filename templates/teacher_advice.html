@@ -22,19 +22,14 @@
       <form method="post" class="appointment-form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <label for="appointment-date">Өдөр сонгох</label>
-        <input id="appointment-date" name="scheduled_date" type="date" required>
+        <input id="appointment-date" name="scheduled_date" type="date"
+               min="{{ teacher_availability_min }}" max="{{ teacher_availability_max }}" required>
 
         <label for="appointment-time">Цаг сонгох</label>
         <select id="appointment-time" name="scheduled_time" required>
           <option value="">Цаг сонгоно уу</option>
-          <option value="09:00">09:00</option>
-          <option value="10:00">10:00</option>
-          <option value="11:00">11:00</option>
-          <option value="13:00">13:00</option>
-          <option value="14:00">14:00</option>
-          <option value="15:00">15:00</option>
-          <option value="16:00">16:00</option>
         </select>
+        <p id="teacher-slot-help" class="muted-copy">Өдөр сонгоод сул цагийг харана уу.</p>
 
         <label for="appointment-note">Уулзалтын сэдэв</label>
         <textarea id="appointment-note" name="note" rows="4" maxlength="1000" placeholder="Зөвлөгөө авах сэдвээ товч бичнэ үү"></textarea>
@@ -104,12 +99,42 @@ document.addEventListener("DOMContentLoaded", function () {
   const dateInput = document.getElementById("appointment-date");
   const timeInput = document.getElementById("appointment-time");
   const scheduledAt = document.getElementById("scheduled-at");
+  const slotHelp = document.getElementById("teacher-slot-help");
+  const availability = {{ teacher_availability | tojson }};
   const form = dateInput.closest("form");
-  const today = new Date();
-  const yyyy = today.getFullYear();
-  const mm = String(today.getMonth() + 1).padStart(2, "0");
-  const dd = String(today.getDate()).padStart(2, "0");
-  dateInput.min = `${yyyy}-${mm}-${dd}`;
+
+  dateInput.addEventListener("change", function () {
+    const day = availability[dateInput.value];
+    timeInput.innerHTML = '<option value="">Цаг сонгоно уу</option>';
+    timeInput.disabled = true;
+    scheduledAt.value = "";
+
+    if (!day || !day.configured) {
+      slotHelp.textContent = "Энэ өдөр сэтгэл зүйчийн ажиллах цаг тохируулагдаагүй байна.";
+      return;
+    }
+    if (!day.slots || day.slots.length === 0) {
+      slotHelp.textContent = "Энэ өдөр сул цаг алга байна. Өөр өдөр сонгоно уу.";
+      return;
+    }
+
+    for (const slot of day.slots) {
+      const time = slot.slice(11, 16);
+      const option = document.createElement("option");
+      option.value = time;
+      option.textContent = time;
+      timeInput.appendChild(option);
+    }
+    timeInput.disabled = false;
+    slotHelp.textContent = `${day.slots.length} сул цаг байна.`;
+  });
+
+  timeInput.addEventListener("change", function () {
+    scheduledAt.value = dateInput.value && timeInput.value
+      ? `${dateInput.value}T${timeInput.value}`
+      : "";
+  });
+
   form.addEventListener("submit", function () {
     if (dateInput.value && timeInput.value) {
       scheduledAt.value = `${dateInput.value}T${timeInput.value}`;

@@ -340,6 +340,7 @@ def teacher_advice():
     if access_error:
         return access_error
     user = current_user()
+    store = consultation_store()
     df = load_data()
     df = df[df["school"] == user["school"]].copy()
     assigned_class = str(user.get("class") or "").strip()
@@ -354,7 +355,7 @@ def teacher_advice():
             flash("Огноо, цагаа сонгоно уу.")
         else:
             try:
-                consultation_store().create_teacher_appointment(
+                store.create_teacher_appointment(
                     str(user["username"]),
                     user["school"],
                     scheduled_at,
@@ -366,7 +367,13 @@ def teacher_advice():
             else:
                 log_audit_event("teacher", str(user["username"]), "Сэтгэл зүйчтэй уулзах цаг хүссэн", str(user["username"]))
                 flash("Сэтгэл зүйчийн зөвлөгөөний цагийн хүсэлт илгээгдлээ.")
-    teacher_appointments = consultation_store().list_teacher_appointments(
+    today = local_now().date()
+    availability = store.calendar_data(
+        user["school"],
+        today,
+        today + timedelta(days=60),
+    )
+    teacher_appointments = store.list_teacher_appointments(
         str(user["username"]), user["school"]
     )
     return render_template(
@@ -375,6 +382,9 @@ def teacher_advice():
         published_content=load_content("Нийтэлсэн").to_dict("records"),
         school=user["school"],
         assigned_class=assigned_class,
+        teacher_availability=availability,
+        teacher_availability_min=today.isoformat(),
+        teacher_availability_max=(today + timedelta(days=60)).isoformat(),
     )
 
 
